@@ -14,9 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Validates email format
- * @param {string} email
- * @returns {boolean}
+ * Validates email format.
+ * 
+ * @function isValidEmail
+ * @param {string} email - Email address to validate.
+ * @returns {boolean} True if email format is valid.
  */
 function isValidEmail(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,8 +26,10 @@ function isValidEmail(email) {
 }
 
 /**
- * Initialize form validation and submission
+ * Initialize the forgot password form validation and submission handlers.
+ * 
  * @function initForgotPasswordForm
+ * @returns {void}
  */
 function initForgotPasswordForm() {
   const form = document.getElementById("forgotForm");
@@ -89,9 +93,12 @@ function initForgotPasswordForm() {
 }
 
 /**
- * Show toast feedback message
- * @param {string} message
- * @param {boolean} isError
+ * Show toast feedback message.
+ * 
+ * @function showToast
+ * @param {string} message - Text to display.
+ * @param {boolean} isError - Whether message is an error.
+ * @returns {void}
  */
 function showToast(message, isError = false) {
   const toast = document.createElement("div");

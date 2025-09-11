@@ -1201,14 +1201,37 @@ button:disabled {
         right: -10px;
     }
     
-    /* Responsive Kanban */
-    .kanban-board {
-        grid-template-columns: 1fr;
+    /* Responsive Kanban - Solo aplicar cuando está en vista kanban */
+    .view-kanban .kanban-board {
+        display: flex;
+        flex-direction: column;
         gap: 16px;
     }
     
-    .kanban-column {
-        min-height: 200px;
+    .view-kanban .kanban-column {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        padding: 12px;
+    }
+    
+    .view-kanban .kanban-header {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+    }
+    
+    .view-kanban .kanban-tasks {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .view-kanban .task-card {
+        flex: 0 0 250px;
+        scroll-snap-align: start;
     }
     
     /* Responsive List View */

@@ -118,7 +118,10 @@ async function checkSession() {
 }
 
 /**
- * Initialize login form
+ * Initialize login form interactions and submission handling.
+ * 
+ * @function initLoginForm
+ * @returns {void}
  */
 function initLoginForm() {
   // prevent access to /login if already authenticated
@@ -185,9 +188,9 @@ function initLoginForm() {
       // Redirect to dashboard
       submitButton.innerHTML = "Iniciar sesión";
       setTimeout(() => {
+        const displayName = (data && (data.name || (data.user && data.user.name))) || "";
+        sessionStorage.setItem("userName", displayName);
         window.location.href = "/src/views/dashboard.html";
-        // Optional: show greeting in dashboard with user's name
-        sessionStorage.setItem("userName", data.name || "");
       }, 500);
 
     } catch (error) {

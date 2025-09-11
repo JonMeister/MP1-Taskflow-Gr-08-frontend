@@ -54,7 +54,9 @@ function setError(input, message) {
 }
 
 /**
- * Check if all fields are valid
+ * Validates the registration form fields.
+ * 
+ * @function validateForm
  * @param {HTMLFormElement} form - The signup form
  * @returns {boolean} True if all valid
  */
@@ -123,8 +125,11 @@ function validateForm(form) {
 }
 
 /**
- * Show a simple toast message
+ * Show a simple toast message.
+ * 
+ * @function showToast
  * @param {string} message - Text to display
+ * @returns {void}
  */
 function showToast(message) {
   const toast = document.createElement("div");
@@ -143,7 +148,10 @@ function showToast(message) {
 }
 
 /**
- * Initialize register form
+ * Initialize register form interactions and submission handling.
+ * 
+ * @function initRegisterForm
+ * @returns {void}
  */
 function initRegisterForm() {
   const form = document.getElementById("registerForm");
