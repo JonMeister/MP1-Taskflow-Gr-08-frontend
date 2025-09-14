@@ -12,7 +12,7 @@
  * - User data loading and display
  */
 
-import {getToken, requireAuth} from './utils';
+import {getToken, requireAuth} from './utils.js';
 import {fetchTasks, createTask} from '../api/apiTasks.js';
 import {showSuccess, showError, showGreeting} from './notifications.js';
 
@@ -36,6 +36,43 @@ async function loadTasks() {
     updateTaskCounters();
   } catch (error) {
     console.error('Error loading tasks:', error);
+  }
+}
+
+/**
+ * Sets the default dashboard view based on the current screen width.
+ *
+ * - For screens wider than 768px (desktop), the default view is **Kanban**.
+ * - For screens 768px or narrower (mobile/tablet), the default view is **List**.
+ *
+ * Additionally, this function updates the active state of the corresponding
+ * dashboard buttons to visually reflect the selected view.
+ *
+ * @function setDefaultView
+ * @returns {void}
+ *
+ * @example
+ * // Called during dashboard initialization
+ * setDefaultView();
+ * // -> Sets `currentView` to "kanban" or "list" depending on screen size
+ */
+
+function setDefaultView() {
+  if (window.innerWidth <= 768) {
+    currentView = "list";
+  } else {
+    currentView = "kanban";
+  }
+
+  const btns = document.querySelectorAll(".dashboard-btn");
+  if (btns.length >= 2) {
+    if (currentView === "kanban") {
+      btns[0].classList.remove("active");
+      btns[1].classList.add("active");
+    } else {
+      btns[1].classList.remove("active");
+      btns[0].classList.add("active");
+    }
   }
 }
 
@@ -860,12 +897,13 @@ function loadUserData() {
 async function initDashboard() {
   try {
   requireAuth();
+  setDefaultView();
   setupUserMenu();
   loadUserData();
   setupDashboardButtons();
-    setupTaskModal();
-    setupAddTaskButtons();
-    await loadTasks();
+  setupTaskModal();
+  setupAddTaskButtons();
+  await loadTasks();
   } catch (error) {
     console.error('Error during dashboard initialization:', error);
   }

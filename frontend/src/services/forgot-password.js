@@ -8,28 +8,15 @@
  */
 
 import {showSuccess, showError} from './notifications.js';
+import {IsValidateEmail} from './utils.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();
 });
 
 /**
- * Validates email format.
- * 
- * @function isValidEmail
- * @param {string} email - Email address to validate.
- * @returns {boolean} True if email format is valid.
- */
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-/**
- * Initialize the forgot password form validation and submission handlers.
- * 
+ * Initialize form validation and submission
  * @function initForgotPasswordForm
- * @returns {void}
  */
 function initForgotPasswordForm() {
   const form = document.getElementById("forgotForm");
@@ -54,7 +41,7 @@ function initForgotPasswordForm() {
   // submit handler
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!isValidEmail(emailInput.value)) return;
+    if (!IsValidateEmail(emailInput.value)) return;
 
     // show spinner
     submitButton.disabled = true;
