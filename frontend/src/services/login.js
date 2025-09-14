@@ -12,6 +12,7 @@
  * - Automatic redirection for authenticated users
  */
 
+import { fetchUserLogin } from '../api/apiUser';
 import {validateEmail, getToken} from './utils'
 
 
@@ -166,18 +167,11 @@ function initLoginForm() {
     submitButton.innerHTML = `<span class="spinner"></span> Procesando...`;
 
     try {
-      // API endpoint - works for both dev and production
-      const API_BASE = import.meta.env.VITE_API_URL || 
-                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
-      
-      const response = await fetch(`${API_BASE}/users/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
-      });
+
+      const response = await fetchUserLogin({email, password});
 
       if (!response.ok) {
-        throw new Error("Credenciales invalidas");
+        throw new Error("Login, credenciales invalidas");
       }
 
       const data = await response.json();
