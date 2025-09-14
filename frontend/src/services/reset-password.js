@@ -11,7 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
- * Initialize reset form validation and submission
+ * Initialize reset form validation and submission.
+ * 
+ * @function initResetForm
+ * @returns {void}
  */
 function initResetForm() {
   const form = document.getElementById("resetForm");
@@ -98,6 +101,14 @@ function initResetForm() {
   });
 }
 
+/**
+ * Show toast message during reset flow.
+ * 
+ * @function showToast
+ * @param {string} message - Text to display.
+ * @param {boolean} [isError=false] - Whether it is an error.
+ * @returns {void}
+ */
 function showToast(message, isError = false) {
   const toast = document.createElement("div");
   toast.className = `toast ${isError ? "error" : "success"}`;

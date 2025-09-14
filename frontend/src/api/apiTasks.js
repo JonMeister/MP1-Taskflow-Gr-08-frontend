@@ -1,9 +1,8 @@
-import {getToken} from '../services/utils';
-
 /**
  * @fileoverview API service for task operations
  * @module api/apiTasks
  * @author Nova Five Web Development
+ * @file apiTasks.js
  * @version 1.0.0
  * @description This module provides API functions for task management including:
  * - Fetching all tasks for the authenticated user
@@ -12,76 +11,28 @@ import {getToken} from '../services/utils';
  * - Deleting tasks
  */
 
-// API Base URL
-// Priority: VITE env → localhost fallback (dev) → deployed API (prod)
-const API_BASE = (import.meta.env && import.meta.env.VITE_API_URL) ||
-                 (window.location.hostname === 'localhost'
-                   ? 'http://localhost:8080'
-                   : 'https://taskflow-back-x6b9.onrender.com');
+import {API_BASE, getAuthHeaders, handleApiResponse} from './apiUtils.js'
+
 
 /**
- * Handles API errors and shows appropriate notifications
- * @param {Response} response - Fetch response object
- * @param {string} operation - Description of the operation for error messages
- * @returns {Promise<any>} Parsed JSON response or throws error
+ * Task object attributes
+ * 
+ * @typedef  {Object} taskData - Task data object
+ * @property {string} title - Task title (required)
+ * @property {string} [descripcion] - Task description
+ * @property {string} [dueDate] - Due date (ISO string)
+ * @property {string} [reminderDate] - Reminder date (ISO string)
+ * @property {'Alta'|'Media'|'Baja'} [prioridad] - Priority
+ * @property {'Por hacer'|'Haciendo'|'Hecho'} [estado] - Status
  */
-async function handleApiResponse(response, operation) {
-  if (response.status === 401) {
-    alert("Tu sesión ha expirado. Inicia sesión de nuevo.");
-    localStorage.removeItem("authToken");
-    setTimeout(() => window.location.href = "login.html", 2000);
-    throw new Error("Unauthorized");
-  }
 
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    const message = errorData.message || `Error al ${operation}`;
-    alert(message);
-    throw new Error(message);
-  }
-
-  return await response.json();
-}
 
 /**
- * Gets authorization headers for API requests
- * @returns {Object} Headers object with Authorization
- */
-function getAuthHeaders() {
-  const token = getToken();
-  return {
-    "Authorization": `Bearer ${token}`,
-    "Content-Type": "application/json"
-  };
-}
-
-/**
- * Fetch all tasks for the authenticated user
- * @returns {Promise<Array>} Array of task objects
- */
-export async function fetchTasks() {
-  try {
-    const response = await fetch(`${API_BASE}/tasks`, {
-      method: 'GET',
-      headers: getAuthHeaders()
-    });
-
-    return await handleApiResponse(response, "obtener las tareas");
-  } catch (error) {
-    console.error("Error fetching tasks:", error);
-    return [];
-  }
-}
-
-/**
- * Create a new task
- * @param {Object} taskData - Task data object
- * @param {string} taskData.titulo - Task title (required)
- * @param {string} [taskData.descripcion] - Task description
- * @param {string} [taskData.fechaLimite] - Due date (ISO string)
- * @param {string} [taskData.recordatorio] - Reminder date (ISO string)
- * @param {string} [taskData.prioridad] - Priority: "Alta", "Media", "Baja"
- * @param {string} [taskData.estado] - Status: "Por hacer", "Pendiente", "Hecho"
+ * Create a new task.
+ * 
+ * @async
+ * @function createTask
+ * @param {taskData} taskData
  * @returns {Promise<Object>} Created task object
  */
 export async function createTask(taskData) {
@@ -101,3 +52,63 @@ export async function createTask(taskData) {
   }
 }
 
+/**
+ * Fetch all tasks for the authenticated user.
+ * 
+ * @async
+ * @function fetchTasks
+ * @returns {Promise<Array>} Array of task objects
+ */
+export async function fetchTasks() {
+  try {
+    const response = await fetch(`${API_BASE}/tasks`, {
+      method: 'GET',
+      headers: getAuthHeaders()
+    });
+
+    return await handleApiResponse(response, "obtener las tareas");
+  } catch (error) {
+    console.error("Error fetching tasks:", error);
+    return [];
+  }
+}
+
+/**
+ * 
+ * Edit a task
+ * 
+ * @async
+ * @param {int} taskId
+ * @param {taskData} payload 
+ * @returns {Promise}
+ * 
+ */
+export async function editTask(taskId, payload) {
+  try {
+      const response = await fetch(`${API_BASE}/tasks/${taskId}`, {
+      method: "PUT",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(payload)
+    });
+
+
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "La fecha debe ser futura");
+      } else if (response.status >= 500) {
+        if (process.env.NODE_ENV === "development") {
+          console.error("Error servidor:", response.status, await response.text());
+        }
+        throw new Error("No pudimos actualizar tu tarea");
+      } else {
+        throw new Error(`Error inesperado: ${response.status}`);
+      }
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log("Error al modificar la tarea")
+    throw error;
+  }
+}

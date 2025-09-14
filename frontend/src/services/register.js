@@ -13,6 +13,7 @@
  * - Accessible error messaging and form interaction
  */
 
+import { fecthUserRegister } from '../api/apiUser';
 import {validatePassword} from './utils'
 
 
@@ -54,7 +55,9 @@ function setError(input, message) {
 }
 
 /**
- * Check if all fields are valid
+ * Validates the registration form fields.
+ * 
+ * @function validateForm
  * @param {HTMLFormElement} form - The signup form
  * @returns {boolean} True if all valid
  */
@@ -123,8 +126,11 @@ function validateForm(form) {
 }
 
 /**
- * Show a simple toast message
+ * Show a simple toast message.
+ * 
+ * @function showToast
  * @param {string} message - Text to display
+ * @returns {void}
  */
 function showToast(message) {
   const toast = document.createElement("div");
@@ -143,7 +149,10 @@ function showToast(message) {
 }
 
 /**
- * Initialize register form
+ * Initialize register form interactions and submission handling.
+ * 
+ * @function initRegisterForm
+ * @returns {void}
  */
 function initRegisterForm() {
   const form = document.getElementById("registerForm");
@@ -178,21 +187,8 @@ function initRegisterForm() {
         password: form.password.value,
       };
 
-      // API endpoint - works for both dev and production
-      const API_BASE = import.meta.env.VITE_API_URL || 
-                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
-      
       // Send POST request to backend users endpoint
-      const response = await fetch(`${API_BASE}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-
-        throw new Error("Fallo en el registro");
-      }
+      const response = await fecthUserRegister(payload);
 
       await response.json();
 
@@ -216,7 +212,7 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show error toast
-      showToast("Error creating account. Please try again.");
+      showToast("Error creando la cuenta, por favor intenta de nuevo");
     }
   });
 }

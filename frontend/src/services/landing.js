@@ -9,14 +9,20 @@
 import { showSuccess } from './notifications.js';
 
 /**
- * Initialize landing page functionality
+ * Initialize landing page functionality.
+ * 
+ * @function
+ * @returns {void}
  */
 document.addEventListener('DOMContentLoaded', () => {
   initLanding();
 });
 
 /**
- * Initialize landing page events and functionality
+ * Initialize landing page events and functionality.
+ * 
+ * @function initLanding
+ * @returns {void}
  */
 function initLanding() {
   const comenzarBtn = document.getElementById('comenzar-btn');
@@ -33,7 +39,10 @@ function initLanding() {
 }
 
 /**
- * Handle "Comenzar" button click
+ * Handle "Comenzar" button click.
+ * 
+ * @function handleComenzarClick
+ * @returns {void}
  */
 function handleComenzarClick() {
   // Show welcome notification
@@ -54,7 +63,10 @@ function handleComenzarClick() {
 }
 
 /**
- * Add entrance animations to elements
+ * Add entrance animations to elements using IntersectionObserver.
+ * 
+ * @function addEntranceAnimations
+ * @returns {void}
  */
 function addEntranceAnimations() {
   const observerOptions = {
@@ -77,7 +89,10 @@ function addEntranceAnimations() {
 }
 
 /**
- * Handle window resize for responsive adjustments
+ * Handle window resize for responsive adjustments.
+ * 
+ * @function
+ * @returns {void}
  */
 window.addEventListener('resize', () => {
   // Add any responsive adjustments if needed
@@ -85,7 +100,10 @@ window.addEventListener('resize', () => {
 });
 
 /**
- * Handle responsive adjustments
+ * Apply responsive layout adjustments based on viewport width.
+ * 
+ * @function handleResponsiveAdjustments
+ * @returns {void}
  */
 function handleResponsiveAdjustments() {
   const container = document.querySelector('.landing-container');

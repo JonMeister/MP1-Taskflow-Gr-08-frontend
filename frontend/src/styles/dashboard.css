@@ -70,6 +70,10 @@ header {
     background: #3367d6;
 }
 
+/**
+MENU
+*/
+
 .user-dropdown {
     position: absolute;
     top: 100%;
@@ -122,6 +126,10 @@ header {
     font-size: 16px;
 }
 
+
+/**
+VIEW CHANGE
+*/
 .dashboard-btn { 
     background: #f5f6fa;
     border: none;
@@ -544,6 +552,7 @@ button:disabled {
     gap: 12px;
 }
 
+
 /* Kanban Board Styles */
 .kanban-board {
     display: grid;
@@ -590,6 +599,9 @@ button:disabled {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    max-height: 400px;   
+    overflow-y: auto;    
+    padding-right: 6px;
 }
 
 /* Task Card Styles */
@@ -1201,14 +1213,37 @@ button:disabled {
         right: -10px;
     }
     
-    /* Responsive Kanban */
-    .kanban-board {
-        grid-template-columns: 1fr;
+    /* Responsive Kanban - Solo aplicar cuando está en vista kanban */
+    .view-kanban .kanban-board {
+        display: flex;
+        flex-direction: column;
         gap: 16px;
     }
     
-    .kanban-column {
-        min-height: 200px;
+    .view-kanban .kanban-column {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        padding: 12px;
+    }
+    
+    .view-kanban .kanban-header {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+    }
+    
+    .view-kanban .kanban-tasks {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .view-kanban .task-card {
+        flex: 0 0 250px;
+        scroll-snap-align: start;
     }
     
     /* Responsive List View */

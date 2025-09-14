@@ -20,7 +20,7 @@
             <div class="header-right">
 
                 <div class="header-right-btns">
-                    <button class="dashboard-btn active" title="Vista de lista">
+                    <button class="dashboard-btn" title="Vista de lista">
                         <span >&#9776;</span>
                     </button>
                     <button class="dashboard-btn" title="Vista de tablero Kanban">
@@ -96,15 +96,12 @@
         </main>
     
     </div>
-    
-    <!-- Floating button -->    
-    <button class="floating-btn" id="floating-add-task" title="Agregar tarea">+</button>
 
     <!-- Task Modal -->
     <div id="task-modal" class="modal" style="display: none;">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>Registrar Nueva Tarea</h3>
+            <div class="modal-header" >
+                <h3 id="modal-header-h3"></h3>
                 <button class="modal-close" id="modal-close">&times;</button>
             </div>
             
@@ -176,14 +173,14 @@
 
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" id="cancel-task">Cancelar</button>
-                    <button type="submit" class="btn-primary" id="save-task">
-                        <span class="button-text">Registrar Tarea</span>
+                    <button type="submit" class="btn-primary" id="submit-task">
+                        <span class="button-text"></span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
-
+    
     <!-- Greeting message now handled by unified notification system -->
 
 </body>
