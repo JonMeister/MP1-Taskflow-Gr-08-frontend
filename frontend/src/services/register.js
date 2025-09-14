@@ -13,6 +13,7 @@
  * - Accessible error messaging and form interaction
  */
 
+import { fecthUserRegister } from '../api/apiUser';
 import {validatePassword} from './utils'
 
 
@@ -186,21 +187,8 @@ function initRegisterForm() {
         password: form.password.value,
       };
 
-      // API endpoint - works for both dev and production
-      const API_BASE = import.meta.env.VITE_API_URL || 
-                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
-      
       // Send POST request to backend users endpoint
-      const response = await fetch(`${API_BASE}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-
-        throw new Error("Fallo en el registro");
-      }
+      const response = await fecthUserRegister(payload);
 
       await response.json();
 
@@ -224,7 +212,7 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show error toast
-      showToast("Error creating account. Please try again.");
+      showToast("Error creando la cuenta, por favor intenta de nuevo");
     }
   });
 }
