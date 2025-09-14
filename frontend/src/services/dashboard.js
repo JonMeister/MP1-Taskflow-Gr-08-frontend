@@ -221,10 +221,10 @@ function createTaskCard(task) {
     </div>
     
     <div class="task-card-actions">
-      <button class="btn-icon task-action-btn">
+      <button class="btn-icon task-action-btn" id="edit-btn">
         ✏️
       </button>
-      <button class="btn-icon task-action-btn">
+      <button class="btn-icon task-action-btn" id="delete-btn">
         🗑️
       </button>
     </div>
@@ -297,6 +297,16 @@ function updateTaskCounters() {
   if (cards[1]) cards[1].querySelector('.card-count').textContent = inProgressCount;
   if (cards[2]) cards[2].querySelector('.card-count').textContent = completedCount;
 }
+
+
+/**
+ * @function editTask
+ * @returns {void}
+ */
+function modalEditTask() {
+  
+}
+
 
 /**
  * Opens the task modal for creating tasks.

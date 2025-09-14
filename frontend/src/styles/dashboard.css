@@ -70,6 +70,10 @@ header {
     background: #3367d6;
 }
 
+/**
+MENU
+*/
+
 .user-dropdown {
     position: absolute;
     top: 100%;
@@ -122,6 +126,10 @@ header {
     font-size: 16px;
 }
 
+
+/**
+VIEW CHANGE
+*/
 .dashboard-btn { 
     background: #f5f6fa;
     border: none;
