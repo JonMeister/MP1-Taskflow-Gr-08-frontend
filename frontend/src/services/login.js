@@ -3,6 +3,7 @@
  * @module services/login
  * @requires services/utils
  * @author Nova Five Web Development
+ * @file login.js
  * @version 1.0.0
  * @description This module handles all login-related functionality including:
  * - User authentication and login form validation
@@ -12,8 +13,8 @@
  * - Automatic redirection for authenticated users
  */
 
-import { fetchUserLogin } from '../api/apiUser';
-import {validateEmail, getToken} from './utils'
+import { fetchToken, fetchUserLogin } from '../api/apiUser';
+import { validateEmail, getToken } from './utils'
 
 
 /**
@@ -91,29 +92,19 @@ async function checkSession() {
   if (!token) return; // No token, stay on login page
   
   try {
-    // API endpoint - works for both dev and production
-    const API_BASE = import.meta.env.VITE_API_URL || 
-                     (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
-    
-    // Verify token with backend
-    const response = await fetch(`${API_BASE}/users/verify-token`, {
-      method: 'GET',
-      headers: { 
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
 
+    // Verify token with backend
+    const response = await fetchToken(token);
+
+    // if Token is valid, redirect to dashboard else remove it and stay on login
     if (response.ok) {
-      // Token is valid, redirect to dashboard
       window.location.href = "/src/views/dashboard.html";
     } else {
-      // Token is invalid, remove it and stay on login
       localStorage.removeItem("authToken");
     }
   } catch (error) {
     // Network error or invalid token, remove it
-    console.warn('Token validation failed:', error);
+    console.warn('Verificacion del token fallida:', error);
     localStorage.removeItem("authToken");
   }
 }

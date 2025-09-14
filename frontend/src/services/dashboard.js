@@ -3,6 +3,7 @@
  * @module services/dashboard
  * @requires services/utils
  * @author Nova Five Web Development
+ * @file dashboard.js
  * @version 1.0.0
  * @description This module handles all dashboard-related functionality including:
  * - User authentication verification
@@ -12,14 +13,14 @@
  * - User data loading and display
  */
 
-import {getToken, requireAuth} from './utils.js';
-import {fetchTasks, createTask} from '../api/apiTasks.js';
+import {requireAuth} from './utils.js';
+import {fetchTasks, createTask, editTask} from '../api/apiTasks.js';
 import {showSuccess, showError, showGreeting} from './notifications.js';
 
 // Global state
 let tasks = [];
 let currentEditingTask = null;
-// Vista por defecto según tamaño de pantalla
+// Default view accorting to screen size
 let currentView = window.innerWidth <= 768 ? 'list' : 'kanban';
 
 /** ---------------------------
@@ -35,7 +36,7 @@ async function loadTasks() {
     renderTasks();
     updateTaskCounters();
   } catch (error) {
-    console.error('Error loading tasks:', error);
+    console.error('Error cargando las tareas:', error);
   }
 }
 
@@ -87,6 +88,7 @@ function renderTasks() {
   const tasksContainer = document.getElementById('tasks-container');
   const tasksList = document.getElementById('tasks-list');
 
+  // tasks is a global variable 
   if (tasks.length === 0) {
     emptyState.style.display = 'flex';
     tasksContainer.style.display = 'none';
@@ -103,6 +105,7 @@ function renderTasks() {
   document.body.className = document.body.className.replace(/view-\w+/g, '');
   document.body.classList.add(`view-${currentView}`);
 
+  // currentView is a global variable 
   if (currentView === 'kanban') {
     renderKanbanView(tasksList);
   } else {
@@ -221,10 +224,10 @@ function createTaskCard(task) {
     </div>
     
     <div class="task-card-actions">
-      <button class="btn-icon task-action-btn" id="edit-btn">
+      <button type="button" class="btn-icon task-action-btn" data-action="edit" data-id="${task._id}" aria-label="Editar tarea">
         ✏️
       </button>
-      <button class="btn-icon task-action-btn" id="delete-btn">
+      <button type="button" class="btn-icon task-action-btn" data-action="delete" data-id="${task._id}" aria-label="Eliminar tarea">
         🗑️
       </button>
     </div>
@@ -269,10 +272,10 @@ function createTaskRow(task) {
     </div>
     
     <div class="task-row-actions">
-      <button class="btn-icon task-action-btn">
+      <button type="button" class="btn-icon task-action-btn" data-action="edit" data-id="${task._id}" aria-label="Editar tarea">
         ✏️
       </button>
-      <button class="btn-icon task-action-btn">
+      <button type="button" class="btn-icon task-action-btn" data-action="delete" data-id="${task._id}" aria-label="Eliminar tarea">
         🗑️
       </button>
     </div>
@@ -299,33 +302,50 @@ function updateTaskCounters() {
 }
 
 
-/**
- * @function editTask
- * @returns {void}
- */
-function modalEditTask() {
-  
-}
-
 
 /**
- * Opens the task modal for creating tasks.
+ * Opens the task modal for creating or edit tasks.
  * 
  * @function openTaskModal
  * @returns {void}
  */
-function openTaskModal() {
+function openTaskModal(mode, taskData = null) {
   const modal = document.getElementById('task-modal');
   const form = document.getElementById('task-form');
-  
+  const title = document.getElementById('modal-header-h3')
+  const buttonText = form.querySelector(".button-text");
+
   if (!modal || !form) {
     console.error('Modal elements not found');
     return;
   }
-  
-  currentEditingTask = null;
+
   form.reset();
   clearErrors();
+
+  if (mode === "create") {
+    title.textContent = "Crear tarea";
+    buttonText.textContent = "Registrar tarea";
+    currentEditingTask = null;
+  } else if (mode === "edit" && taskData) {
+
+    title.textContent = "Editar tarea";
+    buttonText.textContent = "Guardar cambios";
+
+    currentEditingTask = taskData;
+
+    document.getElementById("task-title").value = taskData.titulo;
+    document.getElementById("task-description").value = taskData.descripcion;
+    document.getElementById("task-priority").value = taskData.prioridad;
+    document.getElementById("task-status").value = taskData.estado;
+
+    if (taskData.fechaLimite) {
+      const fecha = new Date(taskData.fechaLimite);
+      document.getElementById("task-due-date").value = fecha.toISOString();
+      document.getElementById("task-due-date-display").value = fecha.toLocaleString("es-ES");
+    }
+
+  }
   
   // Remove inline display:none and add show class
   modal.style.display = 'flex';
@@ -443,17 +463,22 @@ async function handleTaskSubmit(e) {
   }
   
   try {
-    // Only create tasks, no editing
-    await createTask(taskData);
-    
+    if (currentEditingTask) {
+      await editTask(currentEditingTask._id, taskData)
+      showSuccess("✏️ Tarea actualizada exitosamente");
+
+    } else {
+      await createTask(taskData);
+      showSuccess("✅ Tarea creada exitosamente");
+
+    }
+
     closeTaskModal();
     await loadTasks();
     
-    // Show success notification
-    showSuccess('✅ Tarea creada exitosamente');
   } catch (error) {
-    console.error('Error saving task:', error);
-    showError('❌ Error al crear la tarea');
+    console.error('Error guardando tarea:', error);
+    showError('❌ Error guardando la tarea');
   }
 }
 
@@ -581,8 +606,10 @@ function formatDisplayDate(date) {
 function setupTaskModal() {
   const modal = document.getElementById('task-modal');
   const form = document.getElementById('task-form');
+
   const closeBtn = document.getElementById('modal-close');
   const cancelBtn = document.getElementById('cancel-task');
+
   const confirmDatetimeBtn = document.getElementById('confirm-datetime');
   const datetimeInput = document.getElementById('task-due-date');
   
@@ -620,26 +647,32 @@ function setupTaskModal() {
 function setupAddTaskButtons() {
   const addTaskMain = document.getElementById('add-task-main');
   const addTaskHeader = document.getElementById('add-task-header');
-  const floatingBtn = document.getElementById('floating-add-task');
+  const editTaskCard = document.getElementById('btn-edit-task');
   
   if (addTaskMain) {
     addTaskMain.addEventListener('click', (e) => {
       e.preventDefault();
-      openTaskModal();
+      openTaskModal("create");
     });
   }
   if (addTaskHeader) {
     addTaskHeader.addEventListener('click', (e) => {
       e.preventDefault();
-      openTaskModal();
+      openTaskModal("create");
     });
   }
-  if (floatingBtn) {
-    floatingBtn.addEventListener('click', (e) => {
+  if (editTaskCard) {
+    editTaskCard.addEventListener('click', (e) => {
       e.preventDefault();
-      openTaskModal();
+      const taskId = parseInt(editTaskCard.dataset.id, 10);
+      const taskData = tasks.find(t => t.id === taskId);
+      if (taskData) {
+        openTaskModal("edit", taskData);
+      }
     });
   }
+
+
 }
 
 /** ---------------------------
@@ -667,7 +700,7 @@ function setupAddTaskButtons() {
 function setupDashboardButtons() {
   const btns = document.querySelectorAll(".dashboard-btn");
   
-  // Establecer el botón activo según la vista por defecto
+  // Set the active button according to default view
   btns.forEach((btn, index) => {
     const viewForButton = index === 0 ? 'list' : 'kanban';
     if (viewForButton === currentView) {
@@ -875,6 +908,36 @@ function loadUserData() {
   showGreeting(firstName);
 }
 
+/**
+ * Sets up delegated event listeners for edit and delete task buttons.
+ *
+ * @function setupTaskActions
+ * @param {HTMLElement} tasksList - The container element where tasks are rendered.
+ * @returns {void}
+ */
+function setupTaskActions(tasksListElement) {
+  if (!tasksListElement) return;
+
+  tasksListElement.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn || !tasksListElement.contains(btn)) return;
+
+    const action = btn.dataset.action;
+    const rawId = btn.dataset.id;
+
+    const task = tasks.find(t => {
+      if (typeof t._id === 'number') return t._id === Number(rawId);
+      return String(t._id) === String(rawId);
+    });
+
+    if (action === 'edit') {
+      if (!task) return console.warn('Tarea no encontrada', rawId);
+      openTaskModal('edit', task);
+    }
+
+  });
+}
+
 
 /** ---------------------------
  *  Initialization
@@ -914,6 +977,10 @@ async function initDashboard() {
   setupTaskModal();
   setupAddTaskButtons();
   await loadTasks();
+
+  const tasksList = document.getElementById("tasks-list");
+  setupTaskActions(tasksList);
+
   } catch (error) {
     console.error('Error during dashboard initialization:', error);
   }

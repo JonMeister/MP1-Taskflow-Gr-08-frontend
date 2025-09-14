@@ -5,8 +5,12 @@ import {getToken} from '../services/utils';
  * Prefers Vite env var, falls back to localhost in dev, empty for same-origin in prod.
  * @constant {string}
  */
-export const API_BASE = import.meta.env.VITE_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
 
+const isDev = import.meta.env.MODE === "development";
+
+export const API_BASE = isDev
+  ? "http://localhost:8080"
+  : import.meta.env.VITE_API_URL;
 
 /**
  * Handles API responses and throws on failure.

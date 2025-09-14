@@ -18,10 +18,10 @@ import {API_BASE, getAuthHeaders, handleApiResponse} from './apiUtils.js'
  * Task object attributes
  * 
  * @typedef  {Object} taskData - Task data object
- * @property {string} titulo - Task title (required)
+ * @property {string} title - Task title (required)
  * @property {string} [descripcion] - Task description
- * @property {string} [fechaLimite] - Due date (ISO string)
- * @property {string} [recordatorio] - Reminder date (ISO string)
+ * @property {string} [dueDate] - Due date (ISO string)
+ * @property {string} [reminderDate] - Reminder date (ISO string)
  * @property {'Alta'|'Media'|'Baja'} [prioridad] - Priority
  * @property {'Por hacer'|'Haciendo'|'Hecho'} [estado] - Status
  */
@@ -85,11 +85,28 @@ export async function fetchTasks() {
  */
 export async function editTask(taskId, payload) {
   try {
-      const response = fetch(`${API_BASE}/tasks/${taskId}`, {
-      method: "PATCH",
+      const response = await fetch(`${API_BASE}/tasks/${taskId}`, {
+      method: "PUT",
       headers: getAuthHeaders(),
       body: JSON.stringify(payload)
     });
+
+
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "La fecha debe ser futura");
+      } else if (response.status >= 500) {
+        if (process.env.NODE_ENV === "development") {
+          console.error("Error servidor:", response.status, await response.text());
+        }
+        throw new Error("No pudimos actualizar tu tarea");
+      } else {
+        throw new Error(`Error inesperado: ${response.status}`);
+      }
+    }
+
+    return await response.json();
   } catch (error) {
     console.log("Error al modificar la tarea")
     throw error;

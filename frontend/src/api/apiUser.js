@@ -72,6 +72,7 @@ export async function fetchUserLogin({email, password}) {
         throw new Error("Credenciales invalidas");
       }
 
+      // return token
       return response;
     } catch (error) {
         console.error("Error fetching user:", error);
@@ -80,6 +81,28 @@ export async function fetchUserLogin({email, password}) {
     }
 }
 
+/**
+ * @async
+ * @function fetchToken
+ * @param {string} token 
+ * @returns {Boolean}
+ */
+export async function fetchToken(token) {
+  try {
+      const response = fetch(`${API_BASE}/users/verify-token`, {
+      method: 'GET',
+      headers: { 
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
 
+    if (response.ok) return true; 
+    
+  } catch (error) {
+    console.log("Token no verificado")
+    throw error;
+  }
+}
 
 

@@ -100,8 +100,8 @@
     <!-- Task Modal -->
     <div id="task-modal" class="modal" style="display: none;">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>Registrar Nueva Tarea</h3>
+            <div class="modal-header" >
+                <h3 id="modal-header-h3"></h3>
                 <button class="modal-close" id="modal-close">&times;</button>
             </div>
             
@@ -173,105 +173,14 @@
 
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" id="cancel-task">Cancelar</button>
-                    <button type="submit" class="btn-primary" id="save-task">
-                        <span class="button-text">Registrar Tarea</span>
+                    <button type="submit" class="btn-primary" id="submit-task">
+                        <span class="button-text"></span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
-
-    <!-- Edit Task Modal -->
-     
-    <div id="task-edit-modal" class="modal" style="display: none;">
-    <div class="modal-content">
-        <div class="modal-header">
-        <h3>Edit Task</h3>
-        <button class="modal-close" id="edit-modal-close">&times;</button>
-        </div>
-        
-        <form id="task-edit-form" novalidate>
-        <input type="hidden" id="task-id-edit" name="id">
-
-        <div class="form-group">
-            <label for="task-title-edit">Title *</label>
-            <input type="text" id="task-title-edit" name="title" required
-                placeholder="Enter the task title" aria-describedby="title-error-edit">
-            <div class="error-message" id="title-error-edit" aria-live="polite"></div>
-        </div>
-
-        <div class="form-group">
-            <label for="task-description-edit">Details</label>
-            <textarea id="task-description-edit" name="description" rows="3"
-                    placeholder="Describe your task (optional)"></textarea>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-            <label for="task-priority-edit">Priority</label>
-            <select id="task-priority-edit" name="priority">
-                <option value="Low">Low</option>
-                <option value="Medium" selected>Medium</option>
-                <option value="High">High</option>
-            </select>
-            </div>
-
-            <div class="form-group">
-            <label for="task-status-edit">Status</label>
-            <select id="task-status-edit" name="status">
-                <option value="To Do" selected>To Do</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Done">Done</option>
-            </select>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label for="task-due-date-edit">Due Date & Time *</label>
-            <div class="custom-datetime-container">
-            <input type="text" id="task-due-date-display-edit" placeholder="Select date and time" readonly>
-            <input type="hidden" id="task-due-date-edit" name="dueDate" required>
-
-            <!-- Custom DateTime Picker -->
-            <div class="custom-datetime-picker" id="datetime-picker-edit" style="display: none;">
-                <div class="datetime-picker-header">
-                <h4>Select Date and Time</h4>
-                </div>
-                
-                <div class="datetime-inputs">
-                <div class="date-input-group">
-                    <label>Date:</label>
-                    <input type="date" id="temp-date-edit">
-                </div>
-                <div class="time-input-group">
-                    <label>Time:</label>
-                    <input type="time" id="temp-time-edit">
-                </div>
-                </div>
-                
-                <div class="datetime-picker-actions">
-                <button type="button" class="btn-secondary" id="cancel-datetime-edit">Cancel</button>
-                <button type="button" class="btn-primary" id="confirm-datetime-edit">Confirm</button>
-                </div>
-            </div>
-            </div>
-            <div class="error-message" id="date-error-edit" aria-live="polite"></div>
-        </div>
-
-        <div class="modal-actions">
-            <button type="button" class="btn-secondary" id="cancel-task-edit">Cancelar</button>
-            <button type="submit" class="btn-primary" id="update-task" disabled>
-            <span class="button-text">Actualizar tarea</span>
-            <span class="spinner" id="edit-spinner" style="display:none;"></span>
-            </button>
-        </div>
-        </form>
-    </div>
-    </div>
-
-
     
-
     <!-- Greeting message now handled by unified notification system -->
 
 </body>
