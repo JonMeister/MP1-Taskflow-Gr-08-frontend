@@ -1,5 +1,11 @@
 /**
+ * @fileoverview forgot password
+ * @module services/forgot-password
+ * @author Nova Five Web Development
+ * @requires services/notifications
+ * @requires services/utils
  * @file forgot-password.js
+ * @version 1.0.0
  * @description Handles the password recovery request flow:
  * - Validates email in real time.
  * - Shows spinner and feedback.

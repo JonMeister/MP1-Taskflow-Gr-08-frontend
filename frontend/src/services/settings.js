@@ -1,14 +1,16 @@
 /**
+ * @fileoverview settings
+ * @module services/dashboard
+ * @author Nova Five Web Development
+ * @requires services/utils
  * @file settings.js
+ * @version 1.0.0
  * @description Handles session persistence, user data rendering,
  * navigation, and logout functionality on the settings page.
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  checkSession();
-  setupLogout();
-  setupBackButton();
-});
+import { getToken } from "./utils.js";
+
 
 /**
  * Checks if the user has a valid session token in localStorage.
@@ -19,29 +21,29 @@ document.addEventListener("DOMContentLoaded", () => {
  * @returns {void}
  */
 function checkSession() {
-  const token = localStorage.getItem("authToken");
+  const token = getToken()
   const userData = JSON.parse(localStorage.getItem("userData"));
 
-  if (!token || !userData) {
+  if (!token) {
     // Redirect to login if no session exists
     window.location.href = "login.html";
     return;
   }
 
-  document.getElementById("userName").textContent = userData.username || "User";
-  document.getElementById("userEmail").textContent = userData.email || "email@example.com";
-  document.getElementById("profileAvatar").textContent =
-    userData.username?.charAt(0).toUpperCase() || "U";
+  // document.getElementById("userName").textContent = userData.username || "User";
+  // document.getElementById("userEmail").textContent = userData.email || "email@example.com";
+  // document.getElementById("profileAvatar").textContent =
+  //   userData.username?.charAt(0).toUpperCase() || "U";
 
-  // "Month Year"
-  if (userData.createdAt) {
-    const created = new Date(userData.createdAt);
-    const options = { month: "long", year: "numeric" };
-    const formattedDate = created.toLocaleDateString("es-ES", options);
+  // // "Month Year"
+  // if (userData.createdAt) {
+  //   const created = new Date(userData.createdAt);
+  //   const options = { month: "long", year: "numeric" };
+  //   const formattedDate = created.toLocaleDateString("es-ES", options);
 
-    document.getElementById("timeSinceCreation").textContent =
-      `Member since ${formattedDate}`;
-  }
+  //   document.getElementById("timeSinceCreation").textContent =
+  //     `Miembro desde ${formattedDate}`;
+  // }
 }
 
 /**
@@ -79,3 +81,9 @@ function setupBackButton() {
     window.location.href = "dashboard.html";
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  checkSession();
+  setupLogout();
+  setupBackButton();
+});

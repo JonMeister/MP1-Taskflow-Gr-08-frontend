@@ -2,6 +2,8 @@
  * @fileoverview Landing page functionality
  * @module services/landing
  * @author Nova Five Web Development
+ * @requires services/notifications
+ * @file landig.js
  * @version 1.0.0
  * @description Handles landing page interactions and navigation
  */

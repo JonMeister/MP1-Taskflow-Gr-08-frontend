@@ -3,13 +3,13 @@
  * @module api/apiUser
  * @author Nova Five Web Development
  * @file apiUser.js
- * @version 1.0.0
+ * @version 1.1.0
  * @description This module provides API functions for user management including:
  * - Creating new user
  * - Login user
  */
 
-import {API_BASE} from './apiUtils.js'
+import {API_BASE, getAuthHeaders} from './apiUtils.js'
 
 
 /**
@@ -91,10 +91,7 @@ export async function fetchToken(token) {
   try {
       const response = fetch(`${API_BASE}/users/verify-token`, {
       method: 'GET',
-      headers: { 
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
+      headers: getAuthHeaders()
     });
 
     if (response.ok) return true; 
@@ -105,4 +102,19 @@ export async function fetchToken(token) {
   }
 }
 
+/**
+ * Search a user 
+ * @param {int} id 
+ * @returns {Promise}
+ */
+export async function fetchUser(id) {
+  try {
+    const response = fetch(`${API_BASE}/users/${id}`, {
+      header: getAuthHeaders(),
+    });
 
+    return response.data
+  } catch (error) {
+    console.log("Error al cargar informacion del usuario", error)
+  }
+}

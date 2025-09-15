@@ -1,25 +1,30 @@
 /**
  * @fileoverview Dashboard service for user interface management and interactions.
  * @module services/dashboard
- * @requires services/utils
  * @author Nova Five Web Development
+ * @requires services/utils
  * @file dashboard.js
- * @version 1.0.0
+ * @version 1.1.0
  * @description This module handles all dashboard-related functionality including:
  * - User authentication verification
  * - User menu and dropdown interactions
  * - Logout functionality
  * - Dashboard UI initialization and management
  * - User data loading and display
+ * - Create tasks
+ * - Read tasks
+ * - Update tasks
+ * - Delete tasks
  */
 
 import {requireAuth} from './utils.js';
-import {fetchTasks, createTask, editTask} from '../api/apiTasks.js';
+import {fetchTasks, createTask, editTask, fetchDeleteTask} from '../api/apiTasks.js';
 import {showSuccess, showError, showGreeting} from './notifications.js';
 
 // Global state
 let tasks = [];
 let currentEditingTask = null;
+let currentDeletingTaks = null;
 // Default view accorting to screen size
 let currentView = window.innerWidth <= 768 ? 'list' : 'kanban';
 
@@ -29,6 +34,8 @@ let currentView = window.innerWidth <= 768 ? 'list' : 'kanban';
 
 /**
  * Loads and displays all tasks for the current user
+ * 
+ * @function loadTasks
  */
 async function loadTasks() {
   try {
@@ -42,15 +49,16 @@ async function loadTasks() {
 
 /**
  * Sets the default dashboard view based on the current screen width.
+ * 
+ * @function setDefaultView
+ * @returns {void}
+ * @description 
  *
  * - For screens wider than 768px (desktop), the default view is **Kanban**.
  * - For screens 768px or narrower (mobile/tablet), the default view is **List**.
  *
  * Additionally, this function updates the active state of the corresponding
  * dashboard buttons to visually reflect the selected view.
- *
- * @function setDefaultView
- * @returns {void}
  *
  * @example
  * // Called during dashboard initialization
@@ -302,7 +310,6 @@ function updateTaskCounters() {
 }
 
 
-
 /**
  * Opens the task modal for creating or edit tasks.
  * 
@@ -369,6 +376,41 @@ function closeTaskModal() {
   document.body.style.overflow = '';
   currentEditingTask = null;
   clearErrors();
+}
+
+/**
+ * Closes the task modal delete.
+ * 
+ * @function closeTaskModal
+ * @returns {void}
+ */
+function closeDeleteTaskModal() {
+  const modal = document.getElementById('task-modal-delete');
+  modal.classList.remove('show');
+  // Wait for animation to complete before hiding
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 300);
+  document.body.style.overflow = '';
+  currentEditingTask = null;
+}
+
+/**
+ * @function deleteTask
+ * @description delete a task
+ * @param {*} task 
+ */
+async function modalDeleteTask() {
+  const modal = document.getElementById('task-modal-delete');
+
+  if (!modal) {
+    console.error('Modal elements not found');
+    return;
+  }
+
+  modal.style.display = 'flex';
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
 }
 
 // Removed populateForm function - no longer needed since we're not editing
@@ -639,7 +681,74 @@ function setupTaskModal() {
 }
 
 /**
+ * Sets up task modal delete event listeners.
+ * 
+ * @function setupDeleteTaskModal
+ * @returns {void}
+ */
+function setUpDeleteTaskModal() {
+  const modal = document.getElementById('task-modal-delete');
+
+  const closeBtn = document.getElementById('modal-close-delete');
+  const cancelBtn = document.getElementById('cancel-delete-task');
+  const submitBtn = document.getElementById("submit-delete-task");
+
+  if (!modal || !closeBtn || !cancelBtn || !submitBtn) {
+    console.error("Faltan elementos del modal de eliminación");
+    return;
+  }
+
+  // Close modal event
+  closeBtn.addEventListener('click', closeDeleteTaskModal);
+  cancelBtn.addEventListener('click', closeDeleteTaskModal);
+
+  // Close on backdrop click
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeDeleteTaskModal();
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) {
+      closeDeleteTaskModal();
+    }
+  });
+
+  submitBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    
+    const btnText = submitBtn.querySelector(".btn-text");
+    const spinner = submitBtn.querySelector(".spinner");
+
+    btnText.textContent = "Eliminando...";
+    spinner.style.display = "inline-block";
+    submitBtn.disabled = true;
+
+    const timeout = new Promise((resolve) => setTimeout(resolve, 2000));
+
+    try {
+      await Promise.race([fetchDeleteTask(currentDeletingTaks._id), timeout]);
+
+      btnText.textContent = "Eliminación exitosa";
+      spinner.style.display = "none";
+      submitBtn.disabled = false;
+
+      currentDeletingTaks = null;
+      closeDeleteTaskModal();
+      
+      await loadTasks();
+      showSuccess("✅ Tarea eliminada correctamente");
+    } catch (error) {
+      console.error("❌ Error al eliminar la tarea");
+    }
+  });
+}
+
+/**
  * Sets up add task button event listeners for multiple entry points.
+ * Added edit button event listener
  * 
  * @function setupAddTaskButtons
  * @returns {void}
@@ -647,7 +756,6 @@ function setupTaskModal() {
 function setupAddTaskButtons() {
   const addTaskMain = document.getElementById('add-task-main');
   const addTaskHeader = document.getElementById('add-task-header');
-  const editTaskCard = document.getElementById('btn-edit-task');
   
   if (addTaskMain) {
     addTaskMain.addEventListener('click', (e) => {
@@ -661,17 +769,6 @@ function setupAddTaskButtons() {
       openTaskModal("create");
     });
   }
-  if (editTaskCard) {
-    editTaskCard.addEventListener('click', (e) => {
-      e.preventDefault();
-      const taskId = parseInt(editTaskCard.dataset.id, 10);
-      const taskData = tasks.find(t => t.id === taskId);
-      if (taskData) {
-        openTaskModal("edit", taskData);
-      }
-    });
-  }
-
 
 }
 
@@ -935,6 +1032,12 @@ function setupTaskActions(tasksListElement) {
       openTaskModal('edit', task);
     }
 
+    if (action === 'delete') {
+      if (!task) return console.warn("Tarea no encontrada", rawId);
+      currentDeletingTaks = task;
+      modalDeleteTask();
+    }
+
   });
 }
 
@@ -975,6 +1078,7 @@ async function initDashboard() {
   loadUserData();
   setupDashboardButtons();
   setupTaskModal();
+  setUpDeleteTaskModal();
   setupAddTaskButtons();
   await loadTasks();
 
@@ -985,7 +1089,6 @@ async function initDashboard() {
     console.error('Error during dashboard initialization:', error);
   }
 }
-
 
 // Run init after DOM is ready
 document.addEventListener("DOMContentLoaded", initDashboard);
