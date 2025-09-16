@@ -121,3 +121,48 @@ export async function fetchUserProfile() {
     return null;
   }
 }
+
+/**
+ * Updates user profile data
+ * @async
+ * @function updateUserProfile
+ * @param {string} userId - User ID to update
+ * @param {Object} userData - User data to update
+ * @param {string} [userData.name] - User's first name
+ * @param {string} [userData.surname] - User's last name
+ * @param {number} [userData.age] - User's age
+ * @param {string} [userData.email] - User's email
+ * @returns {Promise<Object>} Updated user object
+ */
+export async function updateUserProfile(userId, userData) {
+  try {
+    const response = await fetch(`${API_BASE}/users/${userId}`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(userData)
+    });
+
+    if (!response.ok) {
+      if (response.status === 400) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Datos inválidos");
+      } else if (response.status === 404) {
+        throw new Error("Usuario no encontrado");
+      } else if (response.status >= 500) {
+        if (process.env.NODE_ENV === "development") {
+          console.error("Error del servidor al actualizar usuario:", response.status);
+        }
+        throw new Error("Error del servidor");
+      } else {
+        throw new Error(`Error inesperado: ${response.status}`);
+      }
+    }
+
+    const updatedUser = await response.json();
+    console.log("Usuario actualizado exitosamente:", updatedUser);
+    return updatedUser;
+  } catch (error) {
+    console.error("Error actualizando usuario:", error);
+    throw error;
+  }
+}
