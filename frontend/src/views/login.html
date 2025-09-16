@@ -6,6 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow - Login</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
   <link rel="stylesheet" href="../styles/globals.css" />
   <link rel="stylesheet" href="../styles/login.css" />
   <link rel="stylesheet" href="../styles/notifications.css" />
@@ -20,11 +21,12 @@
     <div class="main-container">
       
       <!-- Logo -->
-      <div class="logo">
-        <img src="../assets/logo.png" alt="TaskFlow Logo">
-      </div>
-
-      <h1 class="logo-name">TaskFlow</h1>
+      <a href="/landing" class="logo-link">
+        <div class="logo">
+          <img src="../assets/logo.png" alt="TaskFlow Logo">
+        </div>
+        <h1 class="logo-name">TaskFlow</h1>
+      </a>
       <p class="login-subtitle">Organiza tu vida</p>
 
       <!-- Login form -->
@@ -63,10 +65,10 @@
 
       <!-- Login link -->
       <div class="login-link">
-        <a href="forgot-password.html" id="loginLink">¿Olvidaste tu contraseña? </a>
+        <a href="/forgot-password" id="loginLink">¿Olvidaste tu contraseña? </a>
         <br>
         <div class="login-link-login">
-          No tienes una cuenta? <a href="./signup.html" id="loginLink">Crear cuenta</a>
+          No tienes una cuenta? <a href="/signup" id="loginLink">Crear cuenta</a>
         </div>
       </div>
 

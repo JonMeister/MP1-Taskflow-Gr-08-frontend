@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nueva tarea - TaskFlow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  
+  <link rel="stylesheet" href="../styles/dashboard.css">
+  <link rel="stylesheet" href="../styles/task.css">
+  
+  <script defer src="../services/new-task.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-left">Nueva tarea</div>
+      <div class="header-right">
+        <span id="user-name">Usuario</span>
+        <div class="user-avatar" id="menu">U</div>
+      </div>
+    </header>
+
+    <!-- Line -->
+    <div class="full-width-line"></div>
+
+    <!-- Main -->
+    <main>
+      <section class="task-form-section">
+        <div class="modal-content">
+          <h3>Nueva tarea</h3>
+          <form id="taskForm" novalidate>
+            
+            <h4>Título</h4>
+            <input 
+              type="text" 
+              name="title"
+              placeholder="Ej: estudiar para examen de matemáticas" 
+              required
+              maxlength="50"
+              class="form-input">
+            <div class="error-message" aria-live="polite"></div>
+
+            <h4>Detalle</h4>
+            <textarea 
+              name="description"
+              placeholder="Detalles adicionales sobre la tarea"
+              class="form-input"
+              maxlength="500"
+            ></textarea>
+            <div class="error-message" aria-live="polite"></div>
+
+            <div class="form-row">
+              <div>
+                <h4>Fecha</h4>
+                <input 
+                  type="date" 
+                  name="deadline"
+                  class="form-input"
+                  required
+                >
+                <div class="error-message" aria-live="polite"></div>
+              </div>
+              <div>
+                <h4>Hora</h4>
+                <input 
+                  type="time" 
+                  name="reminder"
+                  class="form-input"
+                  required
+                >
+                <div class="error-message" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <h4>Estado</h4>
+                <select name="status" class="form-input" required>
+                  <option value="Por hacer" selected>Por hacer</option>
+                  <option value="En progreso">En progreso</option>
+                  <option value="Finalizada">Finalizada</option>
+                </select>
+                <div class="error-message" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="form-group-btns">
+              <button type="button" class="cancel-btn">Cancelar</button>
+              <button type="submit" id="saveTaskBtn" disabled>Guardar tarea</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+</body>
+</html>

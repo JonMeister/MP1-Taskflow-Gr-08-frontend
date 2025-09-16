@@ -2,6 +2,8 @@
  * @fileoverview Landing page functionality
  * @module services/landing
  * @author Nova Five Web Development
+ * @requires services/notifications
+ * @file landig.js
  * @version 1.0.0
  * @description Handles landing page interactions and navigation
  */
@@ -58,7 +60,7 @@ function handleComenzarClick() {
   
   // Navigate to login after a brief delay
   setTimeout(() => {
-    window.location.href = 'login.html';
+    window.location.href = '/login';
   }, 800);
 }
 

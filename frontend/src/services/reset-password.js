@@ -1,10 +1,16 @@
-import {validateEmail, validatePassword} from '../services/utils.js'
-import {showSuccess, showError} from './notifications.js'
-
 /**
+ * @fileoverview reset password
+ * @module services/reset-password
+ * @author Nova Five Web Development
+ * @requires services/utils
+ * @requires services/notifications
  * @file reset-password.js
+ * @version 1.0.0
  * @description Handles password reset flow with token verification.
  */
+
+import {validatePassword} from '../services/utils.js'
+import {showSuccess, showError} from './notifications.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initResetForm();

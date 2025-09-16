@@ -1,37 +1,46 @@
 /**
+ * @fileoverview settings
+ * @module services/dashboard
+ * @author Nova Five Web Development
+ * @requires ../api/apiUser
+ * @requires services/notifications
+ * @requires services/utils
  * @file settings.js
+ * @version 1.0.0
  * @description Handles session persistence, user data rendering,
  * navigation, and logout functionality on the settings page.
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  checkSession();
-  setupLogout();
-  setupBackButton();
-});
+import { fetchToken, fetchUserProfile } from "../api/apiUser.js";
+import { showError, showSuccess } from "./notifications.js";
+import { getToken, requireAuth } from "./utils.js";
+import { APP_CONFIG } from "../config/appConfig.js";
+
 
 /**
- * Checks if the user has a valid session token in localStorage.
- * - If no token is found redirects to the login page.
- * - If token exists loads and displays the user information.
- *
- * @function checkSession
- * @returns {void}
+ * Load user dates in profile
+ * 
+ * @function loadEditForm
  */
-function checkSession() {
-  const token = localStorage.getItem("authToken");
-  const userData = JSON.parse(localStorage.getItem("userData"));
+async function loadEditForm() {
+  const response = await fetchUserProfile();
 
-  if (!token || !userData) {
-    // Redirect to login if no session exists
-    window.location.href = "login.html";
+  if (!response.ok) {
+    verifyToken();
     return;
   }
 
-  document.getElementById("userName").textContent = userData.username || "User";
-  document.getElementById("userEmail").textContent = userData.email || "email@example.com";
-  document.getElementById("profileAvatar").textContent =
-    userData.username?.charAt(0).toUpperCase() || "U";
+  const userData = await response.json();
+
+  const userName = document.getElementById("userName");
+  const userEmail = document.getElementById("userEmail");
+  const userAge = document.getElementById("userAge");
+  const profileAvatar = document.getElementById("profileAvatar");
+
+  userName.textContent = userData.name + " " + userData.surname || "User";
+  userEmail.textContent = userData.email || "email@example.com";
+  userAge.textContent = userData.age + " " + "años" || "0";
+  profileAvatar.textContent = userData.username?.charAt(0).toUpperCase() || "U";
 
   // "Month Year"
   if (userData.createdAt) {
@@ -39,10 +48,16 @@ function checkSession() {
     const options = { month: "long", year: "numeric" };
     const formattedDate = created.toLocaleDateString("es-ES", options);
 
-    document.getElementById("timeSinceCreation").textContent =
-      `Member since ${formattedDate}`;
+    const timeSinceCreation = document.getElementById("timeSinceCreation");
+    timeSinceCreation.textContent = `Miembro desde ${formattedDate}`;
+
+    // styles
+    userEmail.style.color = "gray";
+    userAge.style.color = "gray";
+    timeSinceCreation.style.color = "gray";
   }
 }
+
 
 /**
  * Sets up the logout button behavior.
@@ -57,12 +72,11 @@ function setupLogout() {
   const logoutBtn = document.getElementById("logoutButton");
   logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("authToken");
-    localStorage.removeItem("userData");
 
-    showStatusMessage("Sesion cerrada correctamente");
+    showSuccess("Sesion cerrada correctamente");
 
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = "/login";
     }, 1500);
   });
 }
@@ -76,6 +90,115 @@ function setupLogout() {
 function setupBackButton() {
   const backBtn = document.getElementById("backButton");
   backBtn.addEventListener("click", () => {
-    window.location.href = "dashboard.html";
+    window.location.href = "/dashboard";
   });
 }
+
+/**
+ * verify is token is expired, if token is expired --> logout
+ * 
+ * @function verifyToken
+ * @returns 
+ */
+async function verifyToken() {
+  const token = getToken();
+  if (!token) {
+    setTimeout(() => {
+      window.location.href = "/login";
+    }, 2000);
+    return false;
+  }
+
+  try {
+    const response = await fetchToken(token); // <-- esperar respuesta real
+
+    if (response.ok) {
+      return true;
+    } else {
+      showError("No pudimos obtener tu perfil");
+      setTimeout(() => {
+        window.location.href = "/login";
+      }, 2000);
+      return false;
+    }
+  } catch (error) {
+    console.error("Error verificando token:", error);
+    showError("Error de conexión");
+    window.location.href = `/src/views/login.html`;
+    return false;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  requireAuth();
+  loadEditForm();
+  setupLogout();
+  setupBackButton();
+
+  const editBtn = document.getElementById("editProfileButton");
+
+  if (editBtn) {
+    editBtn.addEventListener("click", () => {
+      window.location.href = "/profile-edit";
+    });
+  }
+
+  // Load app information from global config
+  loadAppInfo();
+
+  // Setup collapsible About section
+  setupCollapsibleAbout();
+});
+
+/**
+ * Load application information from global configuration
+ * 
+ * @function loadAppInfo
+ */
+function loadAppInfo() {
+  // Update version in the About TaskFlow section
+  const versionElement = document.getElementById('app-version');
+  if (versionElement) {
+    versionElement.innerHTML = `<strong>Versión:</strong> ${APP_CONFIG.version}`;
+  }
+}
+
+/**
+ * Setup collapsible behavior for the About TaskFlow section
+ * 
+ * @function setupCollapsibleAbout
+ */
+function setupCollapsibleAbout() {
+  const header = document.getElementById('about-header');
+  const content = document.getElementById('about-content');
+  const icon = document.getElementById('about-icon');
+
+  if (!header || !content || !icon) {
+    return;
+  }
+
+  // Start with content collapsed
+  content.classList.add('collapsed');
+  icon.classList.add('rotated');
+
+  // Add click event listener
+  header.addEventListener('click', () => {
+    const isCollapsed = content.classList.contains('collapsed');
+    
+    if (isCollapsed) {
+      // Expand
+      content.classList.remove('collapsed');
+      icon.classList.remove('rotated');
+      icon.textContent = '▼';
+    } else {
+      // Collapse
+      content.classList.add('collapsed');
+      icon.classList.add('rotated');
+      icon.textContent = '▶';
+    }
+  });
+
+  // Set initial icon
+  icon.textContent = '▶';
+}
+
