@@ -90,7 +90,7 @@ function setupLogout() {
 function setupBackButton() {
   const backBtn = document.getElementById("backButton");
   backBtn.addEventListener("click", () => {
-    window.location.href = "dashboard.html";
+    window.location.href = "/dashboard";
   });
 }
 
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (editBtn) {
     editBtn.addEventListener("click", () => {
-      window.location.href = "/src/views/profile-edit.html";
+      window.location.href = "/profile-edit";
     });
   }
 

@@ -338,10 +338,10 @@ class ProfileEditService {
   goBack() {
     // Navigate back to profile or dashboard
     const referrer = document.referrer;
-    if (referrer.includes('profile.html')) {
-      window.location.href = 'profile.html';
+    if (referrer.includes('profile')) {
+      window.location.href = '/profile';
     } else {
-      window.location.href = 'dashboard.html';
+      window.location.href = '/dashboard';
     }
   }
 
