@@ -1,10 +1,9 @@
+
 /**
  * @fileoverview Registration service for user signup and form validation.
  * @module services/register
- * @author Nova Five Web Development
- * @requires services/api/apiUser
  * @requires services/utils
- * @file register.js
+ * @author Nova Five Web Development
  * @version 1.0.0
  * @description This module handles all registration-related functionality including:
  * - Real-time form validation for all input fields
@@ -14,8 +13,7 @@
  * - Accessible error messaging and form interaction
  */
 
-import { fecthUserRegister } from '../api/apiUser.js';
-import {validatePassword} from './utils.js'
+import {validatePassword} from './utils'
 
 
 /**
@@ -188,8 +186,21 @@ function initRegisterForm() {
         password: form.password.value,
       };
 
+      // API endpoint - works for both dev and production
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
       // Send POST request to backend users endpoint
-      const response = await fecthUserRegister(payload);
+      const response = await fetch(`${API_BASE}/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+
+        throw new Error("Fallo en el registro");
+      }
 
       await response.json();
 
@@ -213,7 +224,7 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show error toast
-      showToast("Error creando la cuenta, por favor intenta de nuevo");
+      showToast("Error creating account. Please try again.");
     }
   });
 }

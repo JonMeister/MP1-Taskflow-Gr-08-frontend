@@ -1,11 +1,5 @@
 /**
- * @fileoverview forgot password
- * @module services/forgot-password
- * @author Nova Five Web Development
- * @requires services/notifications
- * @requires services/utils
  * @file forgot-password.js
- * @version 1.0.0
  * @description Handles the password recovery request flow:
  * - Validates email in real time.
  * - Shows spinner and feedback.
@@ -14,15 +8,28 @@
  */
 
 import {showSuccess, showError} from './notifications.js';
-import {validateEmail} from './utils.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();
 });
 
 /**
- * Initialize form validation and submission
+ * Validates email format.
+ * 
+ * @function isValidEmail
+ * @param {string} email - Email address to validate.
+ * @returns {boolean} True if email format is valid.
+ */
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+/**
+ * Initialize the forgot password form validation and submission handlers.
+ * 
  * @function initForgotPasswordForm
+ * @returns {void}
  */
 function initForgotPasswordForm() {
   const form = document.getElementById("forgotForm");
@@ -47,7 +54,7 @@ function initForgotPasswordForm() {
   // submit handler
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!IsValidateEmail(emailInput.value)) return;
+    if (!isValidEmail(emailInput.value)) return;
 
     // show spinner
     submitButton.disabled = true;
