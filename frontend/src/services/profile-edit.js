@@ -300,7 +300,7 @@ class ProfileEditService {
       
       // Redirect to profile page after successful update
       setTimeout(() => {
-        window.location.href = 'profile.html';
+        window.location.href = '/profile';
       }, 1500); // Wait 1.5 seconds to let user see the success message
       
     } catch (error) {
