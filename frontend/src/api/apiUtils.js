@@ -26,7 +26,7 @@ export async function handleApiResponse(response, operation) {
   if (response.status === 401) {
     alert("Tu sesión ha expirado. Inicia sesión de nuevo.");
     localStorage.removeItem("authToken");
-    setTimeout(() => window.location.href = "login.html", 2000);
+    setTimeout(() => window.location.href = "/login", 2000);
     throw new Error("Unauthorized");
   }
 
