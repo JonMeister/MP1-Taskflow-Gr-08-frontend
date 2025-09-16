@@ -1,8 +1,9 @@
 /**
  * @fileoverview Login service for user authentication and session management.
  * @module services/login
- * @requires services/utils
  * @author Nova Five Web Development
+ * @requires api/apiUser
+ * @requires services/utils
  * @file login.js
  * @version 1.0.0
  * @description This module handles all login-related functionality including:
@@ -13,8 +14,8 @@
  * - Automatic redirection for authenticated users
  */
 
-import { fetchToken, fetchUserLogin } from '../api/apiUser';
-import { validateEmail, getToken } from './utils'
+import { fetchToken, fetchUserLogin } from '../api/apiUser.js';
+import { validateEmail, getToken } from './utils.js'
 
 
 /**
@@ -175,6 +176,7 @@ function initLoginForm() {
       setTimeout(() => {
         const displayName = (data && (data.name || (data.user && data.user.name))) || "";
         sessionStorage.setItem("userName", displayName);
+
         window.location.href = "/src/views/dashboard.html";
       }, 500);
 

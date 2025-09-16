@@ -2,6 +2,7 @@
  * @fileoverview Utility functions for authentication, validation, and session management.
  * @module services/utils
  * @author Nova Five Web Development
+ * @file utils.js
  * @version 1.0.0
  * @description This module provides common utility functions used across the frontend
  * application for handling authentication tokens, user session management, and

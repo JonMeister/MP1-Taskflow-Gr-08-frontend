@@ -3,7 +3,7 @@
  * @module api/apiTasks
  * @author Nova Five Web Development
  * @file apiTasks.js
- * @version 1.0.0
+ * @version 1.1.0
  * @description This module provides API functions for task management including:
  * - Fetching all tasks for the authenticated user
  * - Creating new tasks
@@ -47,8 +47,7 @@ export async function createTask(taskData) {
     console.log("Tarea creada exitosamente:", newTask);
     return newTask;
   } catch (error) {
-    console.error("Error creating task:", error);
-    throw error;
+    console.error("Error");
   }
 }
 
@@ -68,7 +67,7 @@ export async function fetchTasks() {
 
     return await handleApiResponse(response, "obtener las tareas");
   } catch (error) {
-    console.error("Error fetching tasks:", error);
+    console.error("Error", error);
     return [];
   }
 }
@@ -78,6 +77,8 @@ export async function fetchTasks() {
  * Edit a task
  * 
  * @async
+ * @function editTask
+ * @description Send request to endpoint editing a task
  * @param {int} taskId
  * @param {taskData} payload 
  * @returns {Promise}
@@ -91,16 +92,14 @@ export async function editTask(taskId, payload) {
       body: JSON.stringify(payload)
     });
 
-
     if (!response.ok) {
       if (response.status === 400) {
         const errorData = await response.json();
         throw new Error(errorData.message || "La fecha debe ser futura");
       } else if (response.status >= 500) {
         if (process.env.NODE_ENV === "development") {
-          console.error("Error servidor:", response.status, await response.text());
+          console.error("No pudimos actualizar tu tarea", response.status);
         }
-        throw new Error("No pudimos actualizar tu tarea");
       } else {
         throw new Error(`Error inesperado: ${response.status}`);
       }
@@ -108,7 +107,35 @@ export async function editTask(taskId, payload) {
 
     return await response.json();
   } catch (error) {
-    console.log("Error al modificar la tarea")
-    throw error;
+    console.log("Error");
+  }
+}
+
+/**
+ * @function fetchDeleteTask
+ * @description Send request to endpoint deleting a task
+ * @param {int} taskId
+ */
+export async function fetchDeleteTask(taskId) {
+  try {
+    const response =  await fetch(`${API_BASE}/tasks/${taskId}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "La tarea ya no esta disponible");
+      } else if (response.status >= 500) {
+        if (process.env.NODE_ENV === "development") {
+          console.error("No pudimos eliminar la tarea, intentalo mas tarde", response.status);
+        }
+      } else {
+        throw new Error(`Error inesperado: ${response.status}`);
+      }
+    }
+  } catch (error) {
+    console.log("Error");
   }
 }

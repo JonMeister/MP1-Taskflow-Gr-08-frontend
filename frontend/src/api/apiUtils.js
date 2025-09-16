@@ -30,6 +30,10 @@ export async function handleApiResponse(response, operation) {
     throw new Error("Unauthorized");
   }
 
+  if (response.status >= 500) {
+    console.error("No pudimos obtener tus tareas, intentalo mas tarde", response.status);
+  }
+
   if (!response.ok) {
     const generic = `Error al ${operation}`;
     await response.json().catch(() => ({}));
