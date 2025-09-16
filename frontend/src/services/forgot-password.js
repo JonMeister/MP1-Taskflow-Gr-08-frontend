@@ -1,5 +1,11 @@
 /**
+ * @fileoverview forgot password
+ * @module services/forgot-password
+ * @author Nova Five Web Development
+ * @requires services/notifications
+ * @requires services/utils
  * @file forgot-password.js
+ * @version 1.0.0
  * @description Handles the password recovery request flow:
  * - Validates email in real time.
  * - Shows spinner and feedback.
@@ -8,20 +14,11 @@
  */
 
 import {showSuccess, showError} from './notifications.js';
+import {validateEmail} from './utils.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();
 });
-
-/**
- * Validates email format
- * @param {string} email
- * @returns {boolean}
- */
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
 
 /**
  * Initialize form validation and submission
@@ -50,7 +47,7 @@ function initForgotPasswordForm() {
   // submit handler
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!isValidEmail(emailInput.value)) return;
+    if (!IsValidateEmail(emailInput.value)) return;
 
     // show spinner
     submitButton.disabled = true;
@@ -89,9 +86,12 @@ function initForgotPasswordForm() {
 }
 
 /**
- * Show toast feedback message
- * @param {string} message
- * @param {boolean} isError
+ * Show toast feedback message.
+ * 
+ * @function showToast
+ * @param {string} message - Text to display.
+ * @param {boolean} isError - Whether message is an error.
+ * @returns {void}
  */
 function showToast(message, isError = false) {
   const toast = document.createElement("div");

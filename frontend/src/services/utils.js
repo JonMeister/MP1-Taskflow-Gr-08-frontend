@@ -2,11 +2,13 @@
  * @fileoverview Utility functions for authentication, validation, and session management.
  * @module services/utils
  * @author Nova Five Web Development
+ * @file utils.js
  * @version 1.0.0
  * @description This module provides common utility functions used across the frontend
  * application for handling authentication tokens, user session management, and
  * form validation. These functions are shared between different components and services.
  */
+
 
 /**
  * Retrieves the authentication token from localStorage.
@@ -56,10 +58,12 @@ export function getToken() {
  */
 export function requireAuth() {
   const token = getToken();
+
   if (!token) {
     window.location.href = "login.html";
   }
 }
+
 
 /**
  * Validates password strength according to security requirements.

@@ -2,6 +2,7 @@
  * @fileoverview Global notification system for the application
  * @module services/notifications
  * @author Nova Five Web Development
+ * @file notifications.js
  * @version 1.0.0
  * @description This module provides a unified notification system that can be used
  * across all pages of the application for consistent user feedback.
