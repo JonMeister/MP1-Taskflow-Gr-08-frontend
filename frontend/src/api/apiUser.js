@@ -69,15 +69,15 @@ export async function fetchUserLogin({email, password}) {
       });
 
       if (!response.ok) {
-        throw new Error("Credenciales invalidas");
+        throw new Error("Correo o contraseña incorrecta. Revisa de nuevo");
       }
 
       // return token
       return response;
     } catch (error) {
         console.error("Error fetching user:", error);
-        alert("No pudimos crear el usuario");
-        return [];
+        // Propaga un mensaje controlado para que la UI lo muestre como toast/inline
+        throw new Error("Correo o contraseña incorrecta. Revisa de nuevo");
     }
 }
 

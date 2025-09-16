@@ -76,7 +76,7 @@ function setupLogout() {
     showSuccess("Sesion cerrada correctamente");
 
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = "/login";
     }, 1500);
   });
 }
@@ -90,7 +90,7 @@ function setupLogout() {
 function setupBackButton() {
   const backBtn = document.getElementById("backButton");
   backBtn.addEventListener("click", () => {
-    window.location.href = "dashboard.html";
+    window.location.href = "/dashboard";
   });
 }
 
@@ -105,6 +105,7 @@ async function verifyToken() {
   if (!token) {
     setTimeout(() => {
       window.location.href = "/src/views/login.html";
+
     }, 2000);
     return false;
   }

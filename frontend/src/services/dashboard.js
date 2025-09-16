@@ -927,6 +927,7 @@ function setupUserMenu() {
   if (settingsOption) {
     settingsOption.addEventListener("click", () => {
       window.location.href = "profile.html";
+
     });
   }
 
@@ -966,7 +967,7 @@ function logout() {
   
   // Redirect to login after a brief delay
   setTimeout(() => {
-    window.location.href = "login.html";
+    window.location.href = "/login";
   }, 1000);
 }
 
