@@ -4,17 +4,21 @@
   <meta charset="UTF-8" />
   <title>Editar Perfil</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
   <link rel="stylesheet" href="../styles/globals.css">
   <link rel="stylesheet" href="../styles/profile-edit.css">
+  <link rel="stylesheet" href="../styles/notifications.css">
 
   <script type="module" src="../services/profile-edit.js"></script>
 </head>
 <body>
   <!-- Header -->
   <header class="settings-header">
-    <button class="back-button">← Cancelar</button>
+    <button class="cancel-button">
+      <span>← Cancelar</span>
+    </button>
     <h1>Editar perfil</h1>
-    <button id="saveButton" class="save-button" disabled>
+    <button id="saveButton" class="save-button">
       <span class="btn-text">Guardar</span>
       <span class="spinner" aria-hidden="true"></span>
     </button>
@@ -28,9 +32,6 @@
       <section class="profile-card">
         <div class="avatar">
           <span class="avatar-letter">A</span>
-          <label class="upload-photo">
-            <span class="camera-icon">📷</span>
-          </label>
         </div>
         <h2 class="username">Nombre usuario</h2>
         <p class="email">usuario@email.com</p>

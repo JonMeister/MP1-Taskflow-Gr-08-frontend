@@ -467,7 +467,12 @@ function validateTaskForm() {
     const now = new Date();
     
     if (selectedDate <= now) {
-      dateError.textContent = 'La fecha debe ser futura';
+      // Show only toast notification for future date requirement
+      if (currentEditingTask) {
+        showError('Selecciona una fecha futura');
+      } else {
+        showError('Selecciona una fecha futura');
+      }
       isValid = false;
     }
   }
@@ -573,13 +578,8 @@ function setupCustomDateTimePicker() {
         // Validate that date is in the future
         const now = new Date();
         if (combinedDateTime <= now) {
-          const dateError = document.getElementById('date-error');
-          if (dateError) {
-            dateError.textContent = 'La fecha debe ser futura';
-            setTimeout(() => {
-              dateError.textContent = '';
-            }, 3000);
-          }
+          // Show toast notification for future date requirement
+          showError('Selecciona una fecha futura');
           return;
         }
         
@@ -1033,9 +1033,8 @@ function setupTaskActions(tasksListElement) {
     }
 
     if (action === 'delete') {
-      if (!task) return console.warn("Tarea no encontrada", rawId);
-      currentDeletingTaks = task;
-      modalDeleteTask();
+      // Delete functionality disabled - button remains clickable but does nothing
+      return;
     }
 
   });

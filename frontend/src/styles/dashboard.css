@@ -10,12 +10,18 @@ body {
     margin: 0;
     padding: 0;
     background-color: #EBF2FF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .container { 
     max-width: 1200px; 
     margin: 0 auto; 
     padding: 0 24px; 
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 header { 
@@ -165,6 +171,12 @@ VIEW CHANGE
     height: 1px;
     background-color: #ccc;
     margin: 0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 

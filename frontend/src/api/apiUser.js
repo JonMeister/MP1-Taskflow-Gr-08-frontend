@@ -121,3 +121,61 @@ export async function fetchUserProfile() {
     return null;
   }
 }
+
+/**
+ * Updates user profile data
+ * @async
+ * @function updateUserProfile
+ * @param {string} userId - User ID to update
+ * @param {Object} userData - User data to update
+ * @param {string} [userData.name] - User's first name
+ * @param {string} [userData.surname] - User's last name
+ * @param {number} [userData.age] - User's age
+ * @param {string} [userData.email] - User's email
+ * @returns {Promise<Object>} Updated user object
+ */
+export async function updateUserProfile(userId, userData) {
+  try {
+    const response = await fetch(`${API_BASE}/users/${userId}`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(userData)
+    });
+
+    if (!response.ok) {
+      let errorData;
+      
+      try {
+        errorData = await response.json();
+      } catch (parseError) {
+        // If we can't parse the JSON response, use generic messages
+        if (response.status === 400) {
+          throw new Error("Datos inválidos");
+        } else if (response.status === 404) {
+          throw new Error("Usuario no encontrado");
+        } else {
+          throw new Error(`Error del servidor: ${response.status}`);
+        }
+      }
+      
+      // Process the successfully parsed error data
+      if (response.status === 400) {
+        throw new Error(errorData.message || "Datos inválidos");
+      } else if (response.status === 404) {
+        throw new Error(errorData.message || "Usuario no encontrado");
+      } else if (response.status === 409) {
+        throw new Error(errorData.message || "Este correo electrónico ya está registrado por otro usuario");
+      } else if (response.status >= 500) {
+        throw new Error(errorData.message || "Error del servidor");
+      } else {
+        throw new Error(errorData.message || `Error inesperado: ${response.status}`);
+      }
+    }
+
+    const updatedUser = await response.json();
+    return updatedUser;
+  } catch (error) {
+    console.error("Error actualizando usuario:", error);
+    throw error;
+  }
+}
