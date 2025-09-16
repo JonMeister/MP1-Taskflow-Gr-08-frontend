@@ -11,6 +11,11 @@ body {
   color: #222;
 }
 
+/* Match login background */
+body {
+  background-color: #EBF2FF;
+}
+
 /* ---------- Header ---------- */
 .settings-header {
   display: flex;
@@ -122,6 +127,8 @@ body {
   border: 1px solid #ddd;
   border-radius: 12px;
   padding: 2rem 1rem;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .avatar {
@@ -158,6 +165,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .card h3 {

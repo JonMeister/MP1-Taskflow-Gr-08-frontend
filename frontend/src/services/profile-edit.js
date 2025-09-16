@@ -367,9 +367,11 @@ class ProfileEditService {
       this.saveButton.disabled = true;
       btnText.textContent = 'Guardando...';
       this.saveButton.classList.add('is-loading');
+      if (spinner) spinner.style.display = 'inline-block';
     } else {
       btnText.textContent = 'Guardar';
       this.saveButton.classList.remove('is-loading');
+      if (spinner) spinner.style.display = 'none';
       this.updateSaveButtonState();
     }
   }
