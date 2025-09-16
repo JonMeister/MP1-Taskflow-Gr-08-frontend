@@ -14,7 +14,7 @@
  */
 
 import {showSuccess, showError} from './notifications.js';
-import {IsValidateEmail} from './utils.js'
+import {validateEmail} from './utils.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();

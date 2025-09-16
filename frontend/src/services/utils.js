@@ -9,6 +9,7 @@
  * form validation. These functions are shared between different components and services.
  */
 
+
 /**
  * Retrieves the authentication token from localStorage.
  * 
@@ -57,10 +58,12 @@ export function getToken() {
  */
 export function requireAuth() {
   const token = getToken();
+
   if (!token) {
     window.location.href = "login.html";
   }
 }
+
 
 /**
  * Validates password strength according to security requirements.

@@ -93,9 +93,6 @@ export async function fetchToken(token) {
       method: 'GET',
       headers: getAuthHeaders()
     });
-
-    if (response.ok) return true; 
-    
   } catch (error) {
     console.log("Token no verificado")
     throw error;
@@ -103,18 +100,24 @@ export async function fetchToken(token) {
 }
 
 /**
- * Search a user 
- * @param {int} id 
+ * fetch and bring the data user
+ * @function fetchUserProfile
  * @returns {Promise}
  */
-export async function fetchUser(id) {
+export async function fetchUserProfile() {
   try {
-    const response = fetch(`${API_BASE}/users/${id}`, {
-      header: getAuthHeaders(),
+    const response = await fetch(`${API_BASE}/users/me`, {
+      method: 'GET',
+      headers: getAuthHeaders()
     });
 
-    return response.data
+    if (!response.ok) {
+      throw new Error("No se pudo obtener el usuario");
+    }
+
+    return response;
   } catch (error) {
-    console.log("Error al cargar informacion del usuario", error)
+    console.error("❌ Error al traer usuario:");
+    return null;
   }
 }

@@ -926,7 +926,7 @@ function setupUserMenu() {
   // Settings navigation
   if (settingsOption) {
     settingsOption.addEventListener("click", () => {
-      window.location.href = "settings.html";
+      window.location.href = "profile.html";
     });
   }
 

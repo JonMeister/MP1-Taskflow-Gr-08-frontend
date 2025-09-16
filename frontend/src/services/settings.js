@@ -2,6 +2,8 @@
  * @fileoverview settings
  * @module services/dashboard
  * @author Nova Five Web Development
+ * @requires ../api/apiUser
+ * @requires services/notifications
  * @requires services/utils
  * @file settings.js
  * @version 1.0.0
@@ -9,42 +11,52 @@
  * navigation, and logout functionality on the settings page.
  */
 
-import { getToken } from "./utils.js";
+import { fetchToken, fetchUserProfile } from "../api/apiUser.js";
+import { showError, showSuccess } from "./notifications.js";
+import { getToken, requireAuth } from "./utils.js";
 
 
 /**
- * Checks if the user has a valid session token in localStorage.
- * - If no token is found redirects to the login page.
- * - If token exists loads and displays the user information.
- *
- * @function checkSession
- * @returns {void}
+ * Load user dates in profile
+ * 
+ * @function loadEditForm
  */
-function checkSession() {
-  const token = getToken()
-  const userData = JSON.parse(localStorage.getItem("userData"));
+async function loadEditForm() {
+  const response = await fetchUserProfile();
 
-  if (!token) {
-    // Redirect to login if no session exists
-    window.location.href = "login.html";
+  if (!response.ok) {
+    verifyToken();
     return;
   }
 
-  // document.getElementById("userName").textContent = userData.username || "User";
-  // document.getElementById("userEmail").textContent = userData.email || "email@example.com";
-  // document.getElementById("profileAvatar").textContent =
-  //   userData.username?.charAt(0).toUpperCase() || "U";
+  const userData = await response.json();
 
-  // // "Month Year"
-  // if (userData.createdAt) {
-  //   const created = new Date(userData.createdAt);
-  //   const options = { month: "long", year: "numeric" };
-  //   const formattedDate = created.toLocaleDateString("es-ES", options);
+  const userName = document.getElementById("userName");
+  const userEmail = document.getElementById("userEmail");
+  const userAge = document.getElementById("userAge");
+  const profileAvatar = document.getElementById("profileAvatar");
 
-  //   document.getElementById("timeSinceCreation").textContent =
-  //     `Miembro desde ${formattedDate}`;
-  // }
+  userName.textContent = userData.name + " " + userData.surname || "User";
+  userEmail.textContent = userData.email || "email@example.com";
+  userAge.textContent = userData.age + " " + "años" || "0";
+  profileAvatar.textContent = userData.username?.charAt(0).toUpperCase() || "U";
+
+  // "Month Year"
+  if (userData.createdAt) {
+    const created = new Date(userData.createdAt);
+    const options = { month: "long", year: "numeric" };
+    const formattedDate = created.toLocaleDateString("es-ES", options);
+
+    const timeSinceCreation = document.getElementById("timeSinceCreation");
+    timeSinceCreation.textContent = `Miembro desde ${formattedDate}`;
+
+    // styles
+    userEmail.style.color = "gray";
+    userAge.style.color = "gray";
+    timeSinceCreation.style.color = "gray";
+  }
 }
+
 
 /**
  * Sets up the logout button behavior.
@@ -59,9 +71,8 @@ function setupLogout() {
   const logoutBtn = document.getElementById("logoutButton");
   logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("authToken");
-    localStorage.removeItem("userData");
 
-    showStatusMessage("Sesion cerrada correctamente");
+    showSuccess("Sesion cerrada correctamente");
 
     setTimeout(() => {
       window.location.href = "login.html";
@@ -82,8 +93,53 @@ function setupBackButton() {
   });
 }
 
+/**
+ * verify is token is expired, if token is expired --> logout
+ * 
+ * @function verifyToken
+ * @returns 
+ */
+async function verifyToken() {
+  const token = getToken();
+  if (!token) {
+    setTimeout(() => {
+      window.location.href = "/src/views/login.html";
+    }, 2000);
+    return false;
+  }
+
+  try {
+    const response = await fetchToken(token); // <-- esperar respuesta real
+
+    if (response.ok) {
+      return true;
+    } else {
+      showError("No pudimos obtener tu perfil");
+      setTimeout(() => {
+        window.location.href = "/src/views/login.html";
+      }, 2000);
+      return false;
+    }
+  } catch (error) {
+    console.error("Error verificando token:", error);
+    showError("Error de conexión");
+    window.location.href = `/src/views/login.html`;
+    return false;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  checkSession();
+  requireAuth();
+  loadEditForm();
   setupLogout();
   setupBackButton();
+
+  const editBtn = document.getElementById("editProfileButton");
+
+  if (editBtn) {
+    editBtn.addEventListener("click", () => {
+      window.location.href = "/src/views/profile-edit.html";
+    });
+  }
 });
+
