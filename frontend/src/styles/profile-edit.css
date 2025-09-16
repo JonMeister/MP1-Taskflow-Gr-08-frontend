@@ -87,9 +87,14 @@ body {
   animation: spin 0.8s linear infinite;
 }
 
-/* Ensure button spinner stays hidden by default even if global .spinner sets display */
+/* Button spinner hidden by default */
 .save-button .spinner {
-  display: none !important;
+  display: none;
+}
+
+/* Show spinner when button is in loading state */
+.save-button.is-loading .spinner {
+  display: inline-block;
 }
 
 @keyframes spin {

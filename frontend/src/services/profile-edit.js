@@ -366,10 +366,10 @@ class ProfileEditService {
     if (isLoading) {
       this.saveButton.disabled = true;
       btnText.textContent = 'Guardando...';
-      spinner.style.display = 'inline-block';
+      this.saveButton.classList.add('is-loading');
     } else {
       btnText.textContent = 'Guardar';
-      spinner.style.display = 'none';
+      this.saveButton.classList.remove('is-loading');
       this.updateSaveButtonState();
     }
   }
