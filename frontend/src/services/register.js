@@ -1,9 +1,10 @@
-
 /**
  * @fileoverview Registration service for user signup and form validation.
  * @module services/register
- * @requires services/utils
  * @author Nova Five Web Development
+ * @requires services/api/apiUser
+ * @requires services/utils
+ * @file register.js
  * @version 1.0.0
  * @description This module handles all registration-related functionality including:
  * - Real-time form validation for all input fields
@@ -13,8 +14,8 @@
  * - Accessible error messaging and form interaction
  */
 
-import { fecthUserRegister } from '../api/apiUser';
-import {validatePassword} from './utils'
+import { fecthUserRegister } from '../api/apiUser.js';
+import {validatePassword} from './utils.js'
 
 
 /**
