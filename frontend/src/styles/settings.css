@@ -46,17 +46,23 @@
     flex-direction: column;
 }
 
+/* Match login background */
+body {
+    background-color: #EBF2FF;
+}
+
 .profile-container,
 .aboutTaskFlow-container,
 .logout-container {
     display: flex;
     flex-direction: column;
-    background-color: white;
+    background-color: #ffffff;
     border: 1px solid #ccc;
     border-radius: 12px;
     padding: 1rem;
     width: 90%;
     min-width: 450px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .profile-container {
@@ -276,6 +282,8 @@
 @media (max-width: 768px) {
     .settings-main {
         padding: 1.25em;
+        gap: 14px;
+        align-items: center;
     }
 
     .settings-header {
@@ -293,14 +301,15 @@
     .profile-container,
     .aboutTaskFlow-container,
     .logout-container {
-        width: 100%;
+        width: 92%;
         min-width: 0;
-        padding: 0.9rem;
+        padding: 1rem;
         border-radius: 10px;
+        margin: 0 auto;
     }
 
     .profile-container-top {
-        gap: 14px;
+        gap: 16px;
     }
 
     .profile-avatar {
@@ -312,10 +321,16 @@
     .edit-profile-button,
     .delete-account-button,
     .logout-button {
-        width: 100%;
-        max-width: 100%;
+        width: 94%;
+        max-width: 420px;
+        padding: 14px;
+        font-size: 16px;
+        margin: 0 auto;
+    }
+
+    .collapsible-header {
         padding: 12px;
-        font-size: 15px;
+        margin: -8px;
     }
 }
 
@@ -331,4 +346,16 @@
     .aboutTaskFlow-container p {
         font-size: 0.95rem;
     }
+
+    .profile-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 24px;
+    }
+
+    .profile-container-bottom {
+        gap: 8px;
+    }
+
+    .logout-container { padding: 0.9rem !important; }
 }

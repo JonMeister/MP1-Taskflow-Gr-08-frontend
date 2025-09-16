@@ -1,11 +1,19 @@
-// src/components/footer.js
+/**
+ * @fileoverview Web Component de pie de página reutilizable para TaskFlow.
+ * Muestra información de la app (nombre, versión, autor y contacto) y se adapta a móvil.
+ * @module components/footer
+ */
 import { APP_CONFIG } from '../config/appConfig.js';
 
+/**
+ * Pie de página de la aplicación.
+ * Se registra como `app-footer` y puede usarse en cualquier vista HTML.
+ */
 class AppFooter extends HTMLElement {
   constructor() {
     super();
 
-    // Create a shadow root
+    // Contenedor principal del footer
     const wrapper = document.createElement('footer');
     wrapper.classList.add('footer-header');
 
@@ -141,6 +149,5 @@ class AppFooter extends HTMLElement {
 
 }
 
-// Define the new element, Footer, and register it, 
-// so it can be used in HTML, e.g., <Footer></Footer>
+// Registrar el Web Component para uso como <app-footer></app-footer>
 customElements.define('app-footer', AppFooter);
