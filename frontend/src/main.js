@@ -1,10 +1,18 @@
+/**
+ * @fileoverview Punto de entrada del frontend (sólo para redirección inicial).
+ * Carga estilos globales y redirige la ruta raíz a la vista de login.
+ * @module main
+ */
+
 import './styles/globals.css'
 
-// Simple router - redirect to login page
+/**
+ * Inicializa la aplicación.
+ * Actualmente redirige siempre a la página de login al entrar a la raíz.
+ * @returns {void}
+ */
 function initApp() {
-  // Always redirect to login page from root
   window.location.href = '/src/views/login.html';
 }
 
-// Initialize app
 document.addEventListener('DOMContentLoaded', initApp);
