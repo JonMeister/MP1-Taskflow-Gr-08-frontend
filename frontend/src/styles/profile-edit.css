@@ -1,0 +1,202 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #222;
+}
+
+/* ---------- Header ---------- */
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.settings-header h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.back-button {
+  border: none;
+  background: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #222;
+  cursor: pointer;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #1a73e8;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.save-button.enabled {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Main ---------- */
+.profile-edit-main {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+#editProfileForm {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- Profile Card ---------- */
+.profile-card {
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-photo {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #1a73e8;
+  border-radius: 50%;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.username {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.email {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ---------- Inputs ---------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.2s ease;
+}
+
+input:focus {
+  border-color: #1a73e8;
+  outline: none;
+}
+
+.error-msg {
+  font-size: 0.8rem;
+  color: #d93025;
+  min-height: 16px;
+}
+
+/* ---------- Disclaimer ---------- */
+.disclaimer {
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: none;
+  z-index: 200;
+}

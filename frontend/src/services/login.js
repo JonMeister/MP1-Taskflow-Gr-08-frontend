@@ -14,9 +14,9 @@
  * - Automatic redirection for authenticated users
  */
 
+
 import { fetchToken, fetchUserLogin } from '../api/apiUser.js';
 import { validateEmail, getToken } from './utils.js'
-
 
 /**
  * Displays an error message to the user in an accessible way.
@@ -68,6 +68,7 @@ function saveToken(token) {
  * 
  * @async
  * @function checkSession
+ * @param {string} Page 
  * @returns {Promise<void>} Redirects to dashboard if valid session, stays on login otherwise.
  * 
  * @description
@@ -88,18 +89,18 @@ function saveToken(token) {
  * 
  * @throws {Error} Network errors are caught and handled gracefully
  */
-async function checkSession() {
+export async function checkSession() {
   const token = getToken();
   if (!token) return; // No token, stay on login page
-  
+
   try {
-
+    
     // Verify token with backend
-    const response = await fetchToken(token);
+    const response = fetchToken(token);
 
-    // if Token is valid, redirect to dashboard else remove it and stay on login
+    // if Token is valid, redirect to page else remove it and stay on login
     if (response.ok) {
-      window.location.href = "/src/views/dashboard.html";
+      window.location.href = `/src/views/dashboard.html`;
     } else {
       localStorage.removeItem("authToken");
     }
@@ -118,7 +119,7 @@ async function checkSession() {
  */
 function initLoginForm() {
   // prevent access to /login if already authenticated
-  checkSession();
+  checkSession("dashboard");
 
   const form = document.getElementById("loginForm");
   const submitButton = form.querySelector(".submit-button");
@@ -167,7 +168,7 @@ function initLoginForm() {
       }
 
       const data = await response.json();
-
+      
       // Save JWT
       saveToken(data.token);
 
