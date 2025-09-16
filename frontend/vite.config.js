@@ -14,6 +14,7 @@ export default defineConfig({
         forgot: 'src/views/forgot-password.html',
         reset: 'src/views/reset-password.html',
         profile: 'src/views/profile.html',
+        profileEdit: 'src/views/profile-edit.html',
         signup: 'src/views/signup.html'
       }
     }
