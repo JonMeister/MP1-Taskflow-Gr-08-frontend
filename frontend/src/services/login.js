@@ -162,10 +162,7 @@ function initLoginForm() {
     try {
 
       const response = await fetchUserLogin({email, password});
-
-      if (!response.ok) {
-        throw new Error("Login, credenciales invalidas");
-      }
+      if (!response.ok) throw new Error();
 
       const data = await response.json();
       
@@ -183,7 +180,7 @@ function initLoginForm() {
 
     } catch (error) {
       console.error(error);
-      showError("Error al iniciar sesión. Verifica tus datos.");
+      showError("Correo o contraseña incorrecta. Revisa de nuevo");
       submitButton.innerHTML = "Iniciar sesión";
       submitButton.disabled = false;
     }
