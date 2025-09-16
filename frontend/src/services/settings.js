@@ -14,6 +14,7 @@
 import { fetchToken, fetchUserProfile } from "../api/apiUser.js";
 import { showError, showSuccess } from "./notifications.js";
 import { getToken, requireAuth } from "./utils.js";
+import { APP_CONFIG } from "../config/appConfig.js";
 
 
 /**
@@ -141,5 +142,63 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = "/src/views/profile-edit.html";
     });
   }
+
+  // Load app information from global config
+  loadAppInfo();
+
+  // Setup collapsible About section
+  setupCollapsibleAbout();
 });
+
+/**
+ * Load application information from global configuration
+ * 
+ * @function loadAppInfo
+ */
+function loadAppInfo() {
+  // Update version in the About TaskFlow section
+  const versionElement = document.getElementById('app-version');
+  if (versionElement) {
+    versionElement.innerHTML = `<strong>Versión:</strong> ${APP_CONFIG.version}`;
+  }
+}
+
+/**
+ * Setup collapsible behavior for the About TaskFlow section
+ * 
+ * @function setupCollapsibleAbout
+ */
+function setupCollapsibleAbout() {
+  const header = document.getElementById('about-header');
+  const content = document.getElementById('about-content');
+  const icon = document.getElementById('about-icon');
+
+  if (!header || !content || !icon) {
+    return;
+  }
+
+  // Start with content collapsed
+  content.classList.add('collapsed');
+  icon.classList.add('rotated');
+
+  // Add click event listener
+  header.addEventListener('click', () => {
+    const isCollapsed = content.classList.contains('collapsed');
+    
+    if (isCollapsed) {
+      // Expand
+      content.classList.remove('collapsed');
+      icon.classList.remove('rotated');
+      icon.textContent = '▼';
+    } else {
+      // Collapse
+      content.classList.add('collapsed');
+      icon.classList.add('rotated');
+      icon.textContent = '▶';
+    }
+  });
+
+  // Set initial icon
+  icon.textContent = '▶';
+}
 

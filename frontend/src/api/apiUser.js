@@ -143,23 +143,36 @@ export async function updateUserProfile(userId, userData) {
     });
 
     if (!response.ok) {
+      let errorData;
+      
+      try {
+        errorData = await response.json();
+      } catch (parseError) {
+        // If we can't parse the JSON response, use generic messages
+        if (response.status === 400) {
+          throw new Error("Datos inválidos");
+        } else if (response.status === 404) {
+          throw new Error("Usuario no encontrado");
+        } else {
+          throw new Error(`Error del servidor: ${response.status}`);
+        }
+      }
+      
+      // Process the successfully parsed error data
       if (response.status === 400) {
-        const errorData = await response.json();
         throw new Error(errorData.message || "Datos inválidos");
       } else if (response.status === 404) {
-        throw new Error("Usuario no encontrado");
+        throw new Error(errorData.message || "Usuario no encontrado");
+      } else if (response.status === 409) {
+        throw new Error(errorData.message || "Este correo electrónico ya está registrado por otro usuario");
       } else if (response.status >= 500) {
-        if (process.env.NODE_ENV === "development") {
-          console.error("Error del servidor al actualizar usuario:", response.status);
-        }
-        throw new Error("Error del servidor");
+        throw new Error(errorData.message || "Error del servidor");
       } else {
-        throw new Error(`Error inesperado: ${response.status}`);
+        throw new Error(errorData.message || `Error inesperado: ${response.status}`);
       }
     }
 
     const updatedUser = await response.json();
-    console.log("Usuario actualizado exitosamente:", updatedUser);
     return updatedUser;
   } catch (error) {
     console.error("Error actualizando usuario:", error);

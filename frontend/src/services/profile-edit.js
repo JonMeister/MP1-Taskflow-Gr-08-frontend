@@ -233,6 +233,17 @@ class ProfileEditService {
   }
 
   /**
+   * Checks if the email being entered is different from the original
+   * This helps provide better user feedback about email changes
+   * @returns {boolean} True if email has changed, false otherwise
+   */
+  hasEmailChanged() {
+    const currentEmail = document.getElementById('email').value.trim();
+    const originalEmail = this.originalData.email || '';
+    return currentEmail !== originalEmail;
+  }
+
+  /**
    * Extracts and formats data from form fields
    * @returns {Object} Form data object with user information
    * @returns {string} returns.name - User's first name
@@ -251,7 +262,7 @@ class ProfileEditService {
 
   /**
    * Handles the save action when user clicks save button
-   * Validates data, calls API, updates UI, and shows feedback
+   * Validates data, calls API, updates UI, shows feedback, and redirects to profile page
    * @async
    * @returns {Promise<void>}
    */
@@ -287,8 +298,15 @@ class ProfileEditService {
       // Show success message
       showSuccess('Perfil actualizado exitosamente');
       
+      // Redirect to profile page after successful update
+      setTimeout(() => {
+        window.location.href = 'profile.html';
+      }, 1500); // Wait 1.5 seconds to let user see the success message
+      
     } catch (error) {
       console.error('Error saving profile:', error);
+      
+      // Show the error message directly from the backend
       showError(error.message || 'Error al actualizar el perfil');
     } finally {
       this.setLoadingState(false);
