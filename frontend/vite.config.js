@@ -13,7 +13,8 @@ export default defineConfig({
         dashboard: 'src/views/dashboard.html',
         forgot: 'src/views/forgot-password.html',
         reset: 'src/views/reset-password.html',
-        settings: 'src/views/settings.html',
+        profile: 'src/views/profile.html',
+        profileEdit: 'src/views/profile-edit.html',
         signup: 'src/views/signup.html'
       }
     }
