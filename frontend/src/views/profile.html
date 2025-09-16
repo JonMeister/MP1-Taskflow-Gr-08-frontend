@@ -1,31 +1,28 @@
-<!-- src/views/settings.html --> 
+<!-- src/views/profile.html --> 
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Configuracion</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../styles/globals.css">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
     <link rel="stylesheet" href="../styles/settings.css">
+    <link rel="stylesheet" href="../styles/notifications.css">
     
     <script type="module" src="../services/settings.js"></script>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="settings-container">
-            <div class="settings-header">
-                <span class="back-button" id="backButton">&#8592;</span>
-                <h1>Perfil</h1>
-            </div>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1>Perfil</h1>
+            <button class="dashboard-button" id="backButton">
+                <span class="dashboard-icon">←</span>
+                <span class="dashboard-text">Dashboard</span>
+            </button>
         </div>
-    </header>
-
-    <!-- Line -->
-    <div class="full-width-line"></div>
-
-    <!-- Main -->
+    </div>
+    
     <main class="settings-main">
         <section class="profile-section">
             <div class="profile-container">
@@ -35,19 +32,29 @@
                         <h2 id="userName">Nombre Usuario</h2>
                         <p id="userEmail">email</p>
                         <p id="timeSinceCreation">time</p>
+                        <p id="userAge">edad</p>
                     </div>
                 </div>
 
                 <div class="profile-container-bottom">
                     <button id="editProfileButton" class="edit-profile-button">Editar Perfil</button>
+                    <button id="deleteAccountButton" class="delete-account-button">Eliminar cuenta</button>
                 </div>
             </div>
         </section>
 
         <section class="aboutTaskFlow-section">
             <div class="aboutTaskFlow-container">
-                <h2>Acerca de TaskFlow</h2>
-                <p> Versión: 1.0.0 </p>
+                <div class="collapsible-header" id="about-header">
+                    <h3>Acerca de TaskFlow</h3>
+                    <span class="collapsible-icon" id="about-icon">▼</span>
+                </div>
+                <div class="collapsible-content" id="about-content">
+                    <p><strong>NovaFive</strong> ofrece la aplicación de gestión de tareas <strong>TaskFlow</strong> en <strong>Español</strong>. 
+                    TaskFlow te permite organizar tus actividades diarias, establecer prioridades y hacer seguimiento de tu progreso. 
+                    Con una interfaz intuitiva y fácil de usar, TaskFlow te ayuda a mantenerte organizado y ser más productivo en tu día a día.</p>
+                    <p id="app-version"><strong>Versión:</strong> 1.1.0</p>
+                </div>
             </div>
         </section>
 

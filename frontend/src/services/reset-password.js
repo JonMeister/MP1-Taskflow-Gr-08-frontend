@@ -1,17 +1,26 @@
-import {validateEmail, validatePassword} from '../services/utils.js'
-import {showSuccess, showError} from './notifications.js'
-
 /**
+ * @fileoverview reset password
+ * @module services/reset-password
+ * @author Nova Five Web Development
+ * @requires services/utils
+ * @requires services/notifications
  * @file reset-password.js
+ * @version 1.0.0
  * @description Handles password reset flow with token verification.
  */
+
+import {validatePassword} from '../services/utils.js'
+import {showSuccess, showError} from './notifications.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   initResetForm();
 });
 
 /**
- * Initialize reset form validation and submission
+ * Initialize reset form validation and submission.
+ * 
+ * @function initResetForm
+ * @returns {void}
  */
 function initResetForm() {
   const form = document.getElementById("resetForm");
@@ -98,6 +107,14 @@ function initResetForm() {
   });
 }
 
+/**
+ * Show toast message during reset flow.
+ * 
+ * @function showToast
+ * @param {string} message - Text to display.
+ * @param {boolean} [isError=false] - Whether it is an error.
+ * @returns {void}
+ */
 function showToast(message, isError = false) {
   const toast = document.createElement("div");
   toast.className = `toast ${isError ? "error" : "success"}`;

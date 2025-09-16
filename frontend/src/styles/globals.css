@@ -50,6 +50,26 @@ body {
     margin-bottom: 1px;
 }
 
+/* Logo Link */
+.logo-link {
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.05);
+}
+
+.logo-link .logo-name {
+    color: #0097b2;
+    transition: color 0.2s ease;
+}
+
+.logo-link:hover .logo-name {
+    color: #007a8a;
+}
+
 /* Header */
 .main-header {
   background: #ffffff;           

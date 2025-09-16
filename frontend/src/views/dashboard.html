@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <title>Mis Actividades</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
     <link rel="stylesheet" href="../styles/dashboard.css">
     <link rel="stylesheet" href="../styles/notifications.css">
 
     <script type="module" src="../services/dashboard.js"></script>
+    <script type="module" src="../components/footer.js"></script>
 </head>
 <body>
 
@@ -20,7 +22,7 @@
             <div class="header-right">
 
                 <div class="header-right-btns">
-                    <button class="dashboard-btn active" title="Vista de lista">
+                    <button class="dashboard-btn" title="Vista de lista">
                         <span >&#9776;</span>
                     </button>
                     <button class="dashboard-btn" title="Vista de tablero Kanban">
@@ -96,15 +98,12 @@
         </main>
     
     </div>
-    
-    <!-- Floating button -->    
-    <button class="floating-btn" id="floating-add-task" title="Agregar tarea">+</button>
 
     <!-- Task Modal -->
     <div id="task-modal" class="modal" style="display: none;">
         <div class="modal-content">
-            <div class="modal-header">
-                <h3>Registrar Nueva Tarea</h3>
+            <div class="modal-header" >
+                <h3 id="modal-header-h3"></h3>
                 <button class="modal-close" id="modal-close">&times;</button>
             </div>
             
@@ -176,15 +175,37 @@
 
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" id="cancel-task">Cancelar</button>
-                    <button type="submit" class="btn-primary" id="save-task">
-                        <span class="button-text">Registrar Tarea</span>
+                    <button type="submit" class="btn-primary" id="submit-task">
+                        <span class="button-text"></span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
+
+    <!-- Delete Task -->>
+    <div id="task-modal-delete" class="modal" style="display: none;">
+        <div class="modal-content"> 
+            <div class="modal-header" >
+                <h3 id="modal-header-h3"> ¿Seguro que deseas borrar esta tarea? </h3>
+                <button class="modal-close" id="modal-close-delete">&times;</button>
+            </div>
+            <div class="btns-delete-task">
+                <button type="button" class="btn-primary" id="cancel-delete-task"> Cancelar </button>
+                <button type="submit" class="btn-secondary" id="submit-delete-task"> 
+                    <span class="btn-text"> Eliminar definitivamente </span>
+                    <span class="spinner" style="display: none;"></span></button>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
     <!-- Greeting message now handled by unified notification system -->
+
+    <!-- Footer -->
+    <app-footer></app-footer>
 
 </body>
 </html>

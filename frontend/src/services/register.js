@@ -1,9 +1,10 @@
-
 /**
  * @fileoverview Registration service for user signup and form validation.
  * @module services/register
- * @requires services/utils
  * @author Nova Five Web Development
+ * @requires services/api/apiUser
+ * @requires services/utils
+ * @file register.js
  * @version 1.0.0
  * @description This module handles all registration-related functionality including:
  * - Real-time form validation for all input fields
@@ -13,7 +14,8 @@
  * - Accessible error messaging and form interaction
  */
 
-import {validatePassword} from './utils'
+import { fecthUserRegister } from '../api/apiUser.js';
+import {validatePassword} from './utils.js'
 
 
 /**
@@ -54,7 +56,9 @@ function setError(input, message) {
 }
 
 /**
- * Check if all fields are valid
+ * Validates the registration form fields.
+ * 
+ * @function validateForm
  * @param {HTMLFormElement} form - The signup form
  * @returns {boolean} True if all valid
  */
@@ -123,8 +127,11 @@ function validateForm(form) {
 }
 
 /**
- * Show a simple toast message
+ * Show a simple toast message.
+ * 
+ * @function showToast
  * @param {string} message - Text to display
+ * @returns {void}
  */
 function showToast(message) {
   const toast = document.createElement("div");
@@ -143,7 +150,10 @@ function showToast(message) {
 }
 
 /**
- * Initialize register form
+ * Initialize register form interactions and submission handling.
+ * 
+ * @function initRegisterForm
+ * @returns {void}
  */
 function initRegisterForm() {
   const form = document.getElementById("registerForm");
@@ -178,21 +188,8 @@ function initRegisterForm() {
         password: form.password.value,
       };
 
-      // API endpoint - works for both dev and production
-      const API_BASE = import.meta.env.VITE_API_URL || 
-                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
-      
       // Send POST request to backend users endpoint
-      const response = await fetch(`${API_BASE}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-
-        throw new Error("Fallo en el registro");
-      }
+      const response = await fecthUserRegister(payload);
 
       await response.json();
 
@@ -216,7 +213,7 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show error toast
-      showToast("Error creating account. Please try again.");
+      showToast("Error creando la cuenta, por favor intenta de nuevo");
     }
   });
 }
