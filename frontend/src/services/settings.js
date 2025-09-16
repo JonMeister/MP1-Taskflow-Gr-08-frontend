@@ -95,10 +95,10 @@ function setupBackButton() {
 }
 
 /**
- * verify is token is expired, if token is expired --> logout
+ * Verifica si el token es válido; en caso contrario redirige a login.
  * 
  * @function verifyToken
- * @returns 
+ * @returns {Promise<boolean>} true si el token es válido; false en otro caso
  */
 async function verifyToken() {
   const token = getToken();
