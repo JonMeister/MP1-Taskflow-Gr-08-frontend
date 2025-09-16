@@ -966,7 +966,7 @@ function logout() {
   
   // Redirect to login after a brief delay
   setTimeout(() => {
-    window.location.href = "login.html";
+    window.location.href = "/login";
   }, 1000);
 }
 

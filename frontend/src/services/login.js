@@ -178,7 +178,7 @@ function initLoginForm() {
         const displayName = (data && (data.name || (data.user && data.user.name))) || "";
         sessionStorage.setItem("userName", displayName);
 
-        window.location.href = "/src/views/dashboard.html";
+        window.location.href = "/dashboard";
       }, 500);
 
     } catch (error) {

@@ -46,7 +46,7 @@ class ProfileEditService {
       // Check authentication
       const token = getToken();
       if (!token) {
-        window.location.href = 'login.html';
+        window.location.href = '/login';
         return;
       }
 
@@ -181,8 +181,13 @@ class ProfileEditService {
     
     // Keep button text always as "Guardar"
     const btnText = this.saveButton.querySelector('.btn-text');
+    const spinner = this.saveButton.querySelector('.spinner');
     if (btnText) {
       btnText.textContent = 'Guardar';
+    }
+    // Ensure spinner is hidden unless an explicit save is in progress
+    if (spinner) {
+      spinner.style.display = 'none';
     }
   }
 

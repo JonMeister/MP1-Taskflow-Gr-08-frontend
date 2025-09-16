@@ -76,7 +76,7 @@ function setupLogout() {
     showSuccess("Sesion cerrada correctamente");
 
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = "/login";
     }, 1500);
   });
 }
@@ -104,7 +104,7 @@ async function verifyToken() {
   const token = getToken();
   if (!token) {
     setTimeout(() => {
-      window.location.href = "/src/views/login.html";
+      window.location.href = "/login";
     }, 2000);
     return false;
   }
@@ -117,7 +117,7 @@ async function verifyToken() {
     } else {
       showError("No pudimos obtener tu perfil");
       setTimeout(() => {
-        window.location.href = "/src/views/login.html";
+        window.location.href = "/login";
       }, 2000);
       return false;
     }
