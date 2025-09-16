@@ -271,3 +271,64 @@
 .dashboard-text {
     font-weight: 500;
 }
+
+/* ---------------- Responsive: Profile (settings) ---------------- */
+@media (max-width: 768px) {
+    .settings-main {
+        padding: 1.25em;
+    }
+
+    .settings-header {
+        padding: 0.85em 1em;
+    }
+
+    .settings-header h1 {
+        position: static;
+        transform: none;
+        text-align: center;
+        width: 100%;
+        font-size: 1.25rem;
+    }
+
+    .profile-container,
+    .aboutTaskFlow-container,
+    .logout-container {
+        width: 100%;
+        min-width: 0;
+        padding: 0.9rem;
+        border-radius: 10px;
+    }
+
+    .profile-container-top {
+        gap: 14px;
+    }
+
+    .profile-avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 28px;
+    }
+
+    .edit-profile-button,
+    .delete-account-button,
+    .logout-button {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-main {
+        padding: 1em 0.75em;
+    }
+
+    .settings-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .aboutTaskFlow-container p {
+        font-size: 0.95rem;
+    }
+}

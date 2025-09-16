@@ -225,3 +225,43 @@ input:focus {
 .toast.info {
   background: #2196F3 !important;
 }
+
+/* ---------------- Responsive: Profile Edit ---------------- */
+@media (max-width: 768px) {
+  .profile-edit-main {
+    padding: 1.25rem 0.75rem;
+  }
+
+  #editProfileForm {
+    max-width: 100%;
+    gap: 1.2rem;
+  }
+
+  .profile-card {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.6rem;
+  }
+
+  .settings-header {
+    padding: 12px 14px;
+  }
+
+  .settings-header h1 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  input {
+    font-size: 0.95rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+  }
+}
