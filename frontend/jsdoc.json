@@ -1,0 +1,14 @@
+{
+  "source": {
+    "include": ["src"],
+    "includePattern": ".+\\.js(doc|x)?$",
+    "excludePattern": "(^|/|\\\\)_(.*)|(node_modules)"
+  },
+  "opts": {
+    "destination": "public/docs",
+    "recurse": true,
+    "encoding": "utf8",
+    "template": "templates/default"
+  },
+  "plugins": []
+}

@@ -43,6 +43,14 @@ class ProfileEditService {
    */
   async init() {
     try {
+      // Ensure spinner is hidden on first load
+      if (this.saveButton) {
+        const spinner = this.saveButton.querySelector('.spinner');
+        const btnText = this.saveButton.querySelector('.btn-text');
+        if (spinner) spinner.style.display = 'none';
+        if (btnText) btnText.textContent = 'Guardar';
+        this.saveButton.disabled = true; // disabled until valid changes
+      }
       // Check authentication
       const token = getToken();
       if (!token) {
@@ -358,10 +366,12 @@ class ProfileEditService {
     if (isLoading) {
       this.saveButton.disabled = true;
       btnText.textContent = 'Guardando...';
-      spinner.style.display = 'inline-block';
+      this.saveButton.classList.add('is-loading');
+      if (spinner) spinner.style.display = 'inline-block';
     } else {
       btnText.textContent = 'Guardar';
-      spinner.style.display = 'none';
+      this.saveButton.classList.remove('is-loading');
+      if (spinner) spinner.style.display = 'none';
       this.updateSaveButtonState();
     }
   }
