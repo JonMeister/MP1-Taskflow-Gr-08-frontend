@@ -1,0 +1,94 @@
+/* Status and Priority Components */
+/* Priority colors for cards and rows */
+.priority-alta {
+    border-left: 4px solid #dc3545;
+}
+
+.priority-media {
+    border-left: 4px solid #ffc107;
+}
+
+.priority-baja {
+    border-left: 4px solid #28a745;
+}
+
+/* Status badges */
+.task-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-por-hacer {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-haciendo {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-hecho {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+/* Priority badges */
+.task-priority {
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.task-priority.priority-alta {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.task-priority.priority-media {
+    background: #fff8e1;
+    color: #ef6c00;
+}
+
+.task-priority.priority-baja {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+/* Alternative priority styles */
+.task-priority.alta {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.task-priority.media {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.task-priority.baja {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Alternative status styles */
+.task-status.por-hacer {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.task-status.haciendo {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.task-status.hecho {
+    background: #dcfce7;
+    color: #16a34a;
+}
