@@ -95,3 +95,37 @@
     border-top: 1px solid #e9ecef;
     margin-top: 20px;
 }
+
+/* Delete Modal Specific Styles */
+.modal-body {
+    padding: 24px;
+}
+
+.modal-body p {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.delete-warning {
+    color: #dc3545 !important;
+    font-weight: 600;
+    font-size: 14px !important;
+}
+
+/* Spinner for loading states */
+.spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

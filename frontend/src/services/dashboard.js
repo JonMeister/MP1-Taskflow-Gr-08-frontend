@@ -396,11 +396,23 @@ function closeDeleteTaskModal() {
 }
 
 /**
- * @function deleteTask
- * @description delete a task
- * @param {*} task 
+ * Opens the delete task confirmation modal.
+ * 
+ * @function openDeleteTaskModal
+ * @param {Object} task - The task to be deleted
+ * @returns {void}
  */
-async function modalDeleteTask() {
+function openDeleteTaskModal(task) {
+  currentDeletingTaks = task;
+  modalDeleteTask();
+}
+
+/**
+ * @function modalDeleteTask
+ * @description Opens the delete confirmation modal
+ * @returns {void}
+ */
+function modalDeleteTask() {
   const modal = document.getElementById('task-modal-delete');
 
   if (!modal) {
@@ -529,7 +541,7 @@ async function handleTaskSubmit(e) {
   }
 }
 
-// Removed edit and delete functionality - only creating tasks is allowed
+// Edit and delete functionality enabled - users can manage their tasks
 
 /**
  * Sets up custom datetime picker functionality for the task form.
@@ -719,10 +731,11 @@ function setUpDeleteTaskModal() {
   submitBtn.addEventListener("click", async (e) => {
     e.preventDefault();
     
-    const btnText = submitBtn.querySelector(".btn-text");
+    const btnText = submitBtn.querySelector(".button-text");
     const spinner = submitBtn.querySelector(".spinner");
 
-    btnText.textContent = "Eliminando...";
+    // Hide text and show spinner during deletion
+    btnText.style.display = "none";
     spinner.style.display = "inline-block";
     submitBtn.disabled = true;
 
@@ -731,7 +744,8 @@ function setUpDeleteTaskModal() {
     try {
       await Promise.race([fetchDeleteTask(currentDeletingTaks._id), timeout]);
 
-      btnText.textContent = "Eliminación exitosa";
+      // Restore button state on success
+      btnText.style.display = "inline";
       spinner.style.display = "none";
       submitBtn.disabled = false;
 
@@ -742,6 +756,13 @@ function setUpDeleteTaskModal() {
       showSuccess("✅ Tarea eliminada correctamente");
     } catch (error) {
       console.error("❌ Error al eliminar la tarea");
+      
+      // Restore button state on error
+      btnText.style.display = "inline";
+      spinner.style.display = "none";
+      submitBtn.disabled = false;
+      
+      showError("❌ Error al eliminar la tarea");
     }
   });
 }
@@ -1033,8 +1054,9 @@ function setupTaskActions(tasksListElement) {
     }
 
     if (action === 'delete') {
-      // Delete functionality disabled - button remains clickable but does nothing
-      return;
+      // Open delete confirmation modal
+      if (!task) return console.warn('Tarea no encontrada', rawId);
+      openDeleteTaskModal(task);
     }
 
   });
