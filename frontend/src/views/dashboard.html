@@ -6,6 +6,8 @@
     <title>Mis Actividades</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/globals.css" />
     <link rel="stylesheet" href="../styles/dashboard.css">
     <link rel="stylesheet" href="../styles/notifications.css">
 
@@ -13,12 +15,20 @@
     <script type="module" src="../services/dashboard.js"></script>
 </head>
 <body>
-
-    <div class="container">
-
-        <!-- Header -->
-        <header>
-            <div class="header-left">Mis Actividades</div>
+    <!-- Header (full-width) -->
+    <header>
+            <div class="header-left">
+                <div class="brand" aria-label="TaskFlow">
+                    <img src="/logo.png" alt="TaskFlow" class="brand-logo" />
+                    <div class="brand-text">
+                        <span class="brand-name">TaskFlow</span>
+                        <span class="brand-tagline">Organiza tu vida</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="header-title">Mis Actividades</div>
+            </div>
             <div class="header-right">
 
                 <div class="header-right-btns">
@@ -38,7 +48,7 @@
                     <div class="user-avatar" id="menu">A</div>
                     <div class="user-dropdown" id="user-dropdown">
                         <div class="dropdown-item" id="settings-option">
-                            <span>⚙️</span> Configuración
+                            <span>👤</span> Perfil
                         </div>
                         <div class="dropdown-item" id="logout-option">
                             <span>🚪</span> Cerrar Sesión
@@ -47,6 +57,8 @@
                 </div>
             </div>
         </header>
+
+    <div class="container">
 
         <!-- Line -->
         <div class="full-width-line"></div>

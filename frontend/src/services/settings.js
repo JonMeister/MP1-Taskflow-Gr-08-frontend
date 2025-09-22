@@ -40,7 +40,11 @@ async function loadEditForm() {
   userName.textContent = userData.name + " " + userData.surname || "User";
   userEmail.textContent = userData.email || "email@example.com";
   userAge.textContent = userData.age + " " + "años" || "0";
-  profileAvatar.textContent = userData.username?.charAt(0).toUpperCase() || "U";
+  // Use first letter of name if available, else username, else U
+  const initial = (userData.name?.trim()?.charAt(0))
+    || (userData.username?.trim()?.charAt(0))
+    || 'U';
+  profileAvatar.textContent = initial.toUpperCase();
 
   // "Month Year"
   if (userData.createdAt) {
@@ -88,8 +92,10 @@ function setupLogout() {
  * @returns {void}
  */
 function setupBackButton() {
-  const backBtn = document.getElementById("backButton");
-  backBtn.addEventListener("click", () => {
+  const backBtn = document.getElementById("backButton") || document.querySelector(".header-back");
+  if (!backBtn) return;
+  backBtn.addEventListener("click", (ev) => {
+    ev.preventDefault();
     window.location.href = "dashboard.html";
   });
 }

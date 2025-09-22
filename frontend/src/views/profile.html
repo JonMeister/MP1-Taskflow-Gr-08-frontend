@@ -6,22 +6,35 @@
     <title>Configuracion</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/globals.css">
+    <link rel="stylesheet" href="../styles/profile-header.css">
     <link rel="stylesheet" href="../styles/settings.css">
     <link rel="stylesheet" href="../styles/notifications.css">
     
+    <script type="module" src="../components/footer.js"></script>
     <script type="module" src="../services/settings.js"></script>
 </head>
 <body>
 
-    <div class="settings-container">
-        <div class="settings-header">
-            <h1>Perfil</h1>
-            <button class="dashboard-button" id="backButton">
-                <span class="dashboard-icon">←</span>
-                <span class="dashboard-text">Dashboard</span>
-            </button>
+    <header>
+        <div class="header-left">
+            <a class="brand" aria-label="Ir al inicio">
+                <img src="/logo.png" alt="TaskFlow" class="brand-logo" />
+                <div class="brand-text">
+                    <span class="brand-name">TaskFlow</span>
+                    <span class="brand-tagline">Organiza tu vida</span>
+                </div>
+            </a>
         </div>
-    </div>
+        <div class="header-center">
+            <div class="header-title">Perfil</div>
+        </div>
+        <div class="header-right">
+            <a href="./dashboard.html" class="header-back">Volver al Dashboard</a>
+        </div>
+    </header>
+
     
     <main class="settings-main">
         <section class="profile-section">
@@ -29,10 +42,22 @@
                 <div class="profile-container-top">
                     <div class="profile-avatar" id="profileAvatar">A</div>
                     <div class="profile-info">
-                        <h2 id="userName">Nombre Usuario</h2>
-                        <p id="userEmail">email</p>
-                        <p id="timeSinceCreation">time</p>
-                        <p id="userAge">edad</p>
+                        <div class="info-field">
+                            <span class="info-label">Nombre completo</span>
+                            <span class="info-value" id="userName">Nombre Usuario</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Correo</span>
+                            <span class="info-value" id="userEmail">email</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Antigüedad</span>
+                            <span class="info-value" id="timeSinceCreation">time</span>
+                        </div>
+                        <div class="info-field">
+                            <span class="info-label">Edad</span>
+                            <span class="info-value" id="userAge">edad</span>
+                        </div>
                     </div>
                 </div>
 
@@ -43,20 +68,7 @@
             </div>
         </section>
 
-        <section class="aboutTaskFlow-section">
-            <div class="aboutTaskFlow-container">
-                <div class="collapsible-header" id="about-header">
-                    <h3>Acerca de TaskFlow</h3>
-                    <span class="collapsible-icon" id="about-icon">▼</span>
-                </div>
-                <div class="collapsible-content" id="about-content">
-                    <p><strong>NovaFive</strong> ofrece la aplicación de gestión de tareas <strong>TaskFlow</strong> en <strong>Español</strong>. 
-                    TaskFlow te permite organizar tus actividades diarias, establecer prioridades y hacer seguimiento de tu progreso. 
-                    Con una interfaz intuitiva y fácil de usar, TaskFlow te ayuda a mantenerte organizado y ser más productivo en tu día a día.</p>
-                    <p id="app-version"><strong>Versión:</strong> 1.1.0</p>
-                </div>
-            </div>
-        </section>
+        <!-- Removed About section to simplify profile -->
 
         <section class="logout-section">
             <div class="logout-container">
@@ -66,5 +78,6 @@
             </div>
         </section>
     </main>
+    <app-footer></app-footer>
 </body>
 </html>

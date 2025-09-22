@@ -5,7 +5,9 @@
   <title>Editar Perfil</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/globals.css">
+  <link rel="stylesheet" href="../styles/profile-header.css">
   <link rel="stylesheet" href="../styles/profile-edit.css">
   <link rel="stylesheet" href="../styles/notifications.css">
 
@@ -14,20 +16,24 @@
 <body>
   <!-- Header -->
   <header class="settings-header">
-    <button class="cancel-button">
-      <span>← Cancelar</span>
-    </button>
+    <div class="header-left">
+      <a class="brand" aria-label="TaskFlow">
+        <img src="/logo.png" alt="TaskFlow" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">TaskFlow</span>
+          <span class="brand-tagline">Organiza tu vida</span>
+        </div>
+      </a>
+    </div>
     <h1>Editar perfil</h1>
-    <button id="saveButton" class="save-button">
-      <span class="btn-text">Guardar</span>
-      <span class="spinner" aria-hidden="true"></span>
-    </button>
+    <div class="header-right">
+      <a href="./dashboard.html" class="header-back">Volver al Dashboard</a>
+    </div>
   </header>
 
   <!-- Main -->
   <main class="profile-edit-main">
     <form id="editProfileForm" novalidate>
-      
       <!-- Avatar -->
       <section class="profile-card">
         <div class="avatar">
@@ -64,6 +70,41 @@
           <span class="error-msg" id="error-email" aria-live="polite"></span>
         </div>
       </section>
+
+      <!-- Actions (moved above dropdown) -->
+      <div class="action-row">
+        <button type="button" class="cancel-button" id="cancelButton">Cancelar</button>
+        <button id="saveButton" class="save-button" type="submit">
+          <span class="btn-text">Guardar</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Password dropdown -->
+      <details class="password-card">
+        <summary class="pw-summary">Cambiar contraseña</summary>
+        <div class="password-fields">
+          <div class="form-group">
+            <label for="pw-actual">Contraseña actual</label>
+            <input type="password" id="pw-actual" name="pw-actual" required>
+            <span class="error-msg" id="error-pw-actual" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="pw-nueva">Nueva contraseña</label>
+            <input type="password" id="pw-nueva" name="pw-nueva" required minlength="8">
+            <span class="error-msg" id="error-pw-nueva" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="pw-confirmar">Repetir nueva contraseña</label>
+            <input type="password" id="pw-confirmar" name="pw-confirmar" required minlength="8">
+            <span class="error-msg" id="error-pw-confirmar" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="password-actions">
+          <button type="button" class="cancel-button" id="cancelPw">Cancelar</button>
+          <button type="button" class="save-button" id="savePw">Guardar contraseña</button>
+        </div>
+      </details>
 
       <!-- Disclaimer -->
       <p class="disclaimer">
