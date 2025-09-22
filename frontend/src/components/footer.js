@@ -19,25 +19,15 @@ class AppFooter extends HTMLElement {
 
     wrapper.innerHTML = `
       <div class="footer-content">
-        <div class="footer-section footer-about">
-          <h4>Sobre ${APP_CONFIG.name}</h4>
-          <p>${APP_CONFIG.description}</p>
-        </div>
         <div class="footer-section">
           <h4>${APP_CONFIG.name}</h4>
           <p>Versión ${APP_CONFIG.version}</p>
-          <p>Desarrollado por <strong>${APP_CONFIG.developer}</strong></p>
-          <p>Contacto: <a href="mailto:${APP_CONFIG.contact.email}">${APP_CONFIG.contact.email}</a></p>
         </div>
-        <div class="footer-section footer-team">
-          <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-list">Equipo ▲</button>
-          <ul id="team-list" class="team-list" hidden>
-            <li>Jonathan Aristizabal</li>
-            <li>Nicolás Salazar</li>
-            <li>Jhonier Mendez</li>
-            <li>Sara Suárez</li>
-            <li>Isabella Ruiz</li>
-          </ul>
+        <div class="footer-section">
+          <a class="footer-link" href="/src/views/aboutus.html" aria-label="Ir a Sobre nosotros">Sobre nosotros</a>
+        </div>
+        <div class="footer-section">
+          <p>Contacto: <a href="mailto:${APP_CONFIG.contact.email}">${APP_CONFIG.contact.email}</a></p>
         </div>
         <div class="footer-section">
           <p>${APP_CONFIG.copyright}</p>
@@ -58,14 +48,7 @@ class AppFooter extends HTMLElement {
         box-shadow: 0 -8px 24px rgba(2, 6, 23, 0.15) inset;
       }
 
-      .footer-content {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1fr;
-        align-items: start;
-        max-width: 1200px;
-        margin: 0 auto;
-        gap: 2.25em;
-      }
+      .footer-content { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items:start; max-width:1200px; margin:0 auto; gap: 2.25em; }
 
       .footer-section {}
 
@@ -89,10 +72,8 @@ class AppFooter extends HTMLElement {
         line-height: 1.6;
       }
 
-      .footer-about {
-        max-width: 520px;
-      }
-      .footer-about p { text-align: justify; }
+      .footer-link { color:#fefefe; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,0.35); }
+      .footer-link:hover { color:#fff; border-bottom-color: rgba(255,255,255,0.6); }
 
       .footer-section a {
         color: #fefefe;
@@ -131,37 +112,15 @@ class AppFooter extends HTMLElement {
       .team-list li { margin: 6px 0; }
 
       /* Responsive */
-      @media (max-width: 1024px) {
-        .footer-content { grid-template-columns: 2fr 1fr 1fr; }
-      }
-      @media (max-width: 768px) {
-        .footer-content {
-          grid-template-columns: 1fr;
-          text-align: left;
-          gap: 1.75em;
-        }
-        .footer-header { padding: 1.75em 1.25em; }
-      }
-      @media (max-width: 480px) {
-        .footer-header { padding: 1.5em 1em; }
-        .footer-section p, .footer-section li { font-size: 0.9em; }
-      }
+      @media (max-width: 1024px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr; text-align:left; gap:1.75em; } .footer-header { padding: 1.75em 1.25em; } }
+      @media (max-width: 480px) { .footer-header { padding: 1.5em 1em; } .footer-section p, .footer-section li { font-size: 0.9em; } }
     `;
 
     this.appendChild(style);
     this.appendChild(wrapper);
 
-    // Collapsible behavior for team section
-    const toggle = wrapper.querySelector('.team-toggle');
-    const list = wrapper.querySelector('#team-list');
-    if (toggle && list) {
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-        toggle.textContent = !expanded ? 'Equipo ▼' : 'Equipo ▲';
-        list.hidden = expanded;
-      });
-    }
+    // No collapsible content; footer simplificado
   }
 
 
