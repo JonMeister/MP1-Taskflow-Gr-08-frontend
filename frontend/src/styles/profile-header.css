@@ -37,6 +37,7 @@ header {
     border-radius: 999px;
     text-decoration: none;
     font-size: 0.9rem;
+
     font-weight: 700;
     letter-spacing: .2px;
     box-shadow: 0 4px 12px rgba(2,6,23,0.18);
@@ -46,6 +47,7 @@ header {
     max-width: 200px;
     text-overflow: ellipsis;
     overflow: hidden;
+
 }
 .header-right .header-back:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(2,6,23,0.22); background:#d97706; color:#ffffff !important; }
 
@@ -77,3 +79,4 @@ header, .header-title, .brand, .header-right .header-back { font-family: 'Ralewa
         max-width: 120px;
     }
 }
+
