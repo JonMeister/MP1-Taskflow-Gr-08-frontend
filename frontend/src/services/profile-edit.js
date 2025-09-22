@@ -7,66 +7,47 @@
 
 import { fetchUserProfile, updateUserProfile } from '../api/apiUser.js';
 import { getToken } from './utils.js';
-import { showSuccess, showError } from './notifications.js';
+import { showSuccess, showError, showInfo } from './notifications.js';
 
 /**
- * Service class for handling user profile editing functionality
- * Manages form data, validation, API calls, and UI interactions
- * @class ProfileEditService
+ * Service class for handling user profile editing functionality.
+ * - Carga y renderiza datos del usuario
+ * - Maneja validación y guardado de datos del perfil
+ * - Gestiona el dropdown para cambio de contraseña
  */
 class ProfileEditService {
   /**
-   * Creates an instance of ProfileEditService
-   * Initializes DOM elements and starts the service
+   * Construye el servicio e inicia el flujo
    * @constructor
    */
   constructor() {
-    /** @type {HTMLFormElement} The profile edit form element */
     this.form = document.getElementById('editProfileForm');
-    /** @type {HTMLButtonElement} The save button element */
     this.saveButton = document.getElementById('saveButton');
-    /** @type {HTMLButtonElement} The cancel button element */
-    this.cancelButton = document.querySelector('.cancel-button');
-    /** @type {Object|null} Current user data */
+    this.cancelButton = document.getElementById('cancelButton');
     this.currentUser = null;
-    /** @type {Object} Original form data for change detection */
     this.originalData = {};
-    
     this.init();
   }
 
   /**
-   * Initializes the profile edit service
-   * Checks authentication, loads user data, and sets up event listeners
-   * @async
+   * Inicializa el servicio: verifica auth, carga datos y suscribe eventos
    * @returns {Promise<void>}
    */
   async init() {
     try {
-      // Ensure spinner is hidden on first load
       if (this.saveButton) {
         const spinner = this.saveButton.querySelector('.spinner');
         const btnText = this.saveButton.querySelector('.btn-text');
         if (spinner) spinner.style.display = 'none';
         if (btnText) btnText.textContent = 'Guardar';
-        this.saveButton.disabled = true; // disabled until valid changes
+        this.saveButton.disabled = true;
       }
-      // Check authentication
       const token = getToken();
-      if (!token) {
-        window.location.href = 'login.html';
-        return;
-      }
-
-      // Load user data
+      if (!token) { window.location.href = 'login.html'; return; }
       await this.loadUserData();
-      
-      // Setup event listeners
       this.setupEventListeners();
-      
-      // Initial button state
       this.updateSaveButtonState();
-      
+      setupPasswordActions();
     } catch (error) {
       console.error('Error initializing profile edit:', error);
       showError('Error al cargar los datos del perfil');
@@ -74,318 +55,207 @@ class ProfileEditService {
   }
 
   /**
-   * Loads user data from the API and populates the form
-   * Falls back to mock data if API call fails
-   * @async
+   * Carga datos del usuario y los pinta en el formulario
    * @returns {Promise<void>}
    */
   async loadUserData() {
     try {
       const response = await fetchUserProfile();
-      
-      if (!response) {
-        throw new Error('No se pudo obtener los datos del usuario');
-      }
-
+      if (!response) throw new Error('No se pudo obtener los datos del usuario');
       const userData = await response.json();
       this.currentUser = userData;
       this.originalData = { ...userData };
-      
       this.populateForm(userData);
-      
     } catch (error) {
       console.error('Error loading user data:', error);
-      // Load mock data for testing
       this.loadMockData();
     }
   }
 
   /**
-   * Loads mock user data for testing purposes
-   * Used as fallback when API call fails
-   * @returns {void}
+   * Carga datos mock para pruebas locales
    */
   loadMockData() {
-    const mockUser = {
-      _id: 'mock-user-id',
-      name: 'Jonathan',
-      surname: 'Smith',
-      age: 33,
-      email: 'jonathanaris99@gmail.com'
-    };
-    
+    const mockUser = { _id: 'mock-user-id', name: 'Jonathan', surname: 'Smith', age: 33, email: 'jonathanaris99@gmail.com' };
     this.currentUser = mockUser;
     this.originalData = { ...mockUser };
     this.populateForm(mockUser);
   }
 
   /**
-   * Populates the form fields with user data
-   * Also updates display elements like username and avatar
-   * @param {Object} userData - User data object
-   * @param {string} userData.name - User's first name
-   * @param {string} userData.surname - User's last name
-   * @param {number} userData.age - User's age
-   * @param {string} userData.email - User's email address
-   * @returns {void}
+   * Pinta valores de usuario en inputs y cabecera
+   * @param {Object} userData
    */
   populateForm(userData) {
-    // Update form fields
-    document.getElementById('nombres').value = userData.name || '';
-    document.getElementById('apellidos').value = userData.surname || '';
-    document.getElementById('edad').value = userData.age || '';
-    document.getElementById('email').value = userData.email || '';
-    
-    // Update display elements
-    document.querySelector('.username').textContent = `${userData.name} ${userData.surname}`;
-    document.querySelector('.email').textContent = userData.email;
-    document.querySelector('.avatar-letter').textContent = (userData.name || 'U').charAt(0).toUpperCase();
+    if (!this.form) return;
+    const { name = '', surname = '', age = '', email = '' } = userData || {};
+    const nameInput = document.getElementById('nombres');
+    const surnameInput = document.getElementById('apellidos');
+    const ageInput = document.getElementById('edad');
+    const emailInput = document.getElementById('email');
+    if (nameInput) nameInput.value = name;
+    if (surnameInput) surnameInput.value = surname;
+    if (ageInput) ageInput.value = age;
+    if (emailInput) emailInput.value = email;
+    const usernameEl = document.querySelector('.username');
+    const emailEl = document.querySelector('.email');
+    const avatarLetter = document.querySelector('.avatar-letter');
+    if (usernameEl) usernameEl.textContent = `${name || ''} ${surname || ''}`.trim() || 'Nombre usuario';
+    if (emailEl) emailEl.textContent = email || 'usuario@email.com';
+    if (avatarLetter) avatarLetter.textContent = (name?.charAt(0) || surname?.charAt(0) || 'A').toUpperCase();
   }
 
   /**
-   * Sets up event listeners for form interactions
-   * Handles save button, cancel button, and form input changes
-   * @returns {void}
+   * Suscribe eventos del formulario y botones
    */
   setupEventListeners() {
-    // Save button
-    if (this.saveButton) {
-      this.saveButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.handleSave();
-      });
-    }
-
-    // Cancel button
+    if (!this.form) return;
+    this.form.addEventListener('input', (e) => {
+      if (e && e.target && e.target.closest && e.target.closest('.password-card')) { return; }
+      this.updateSaveButtonState();
+    });
     if (this.cancelButton) {
       this.cancelButton.addEventListener('click', (e) => {
         e.preventDefault();
-        this.handleCancel();
+        this.populateForm(this.originalData);
+        showInfo('Cambios de datos cancelados');
+        setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 400);
       });
     }
-
-    // Form input changes
-    if (this.form) {
-      const inputs = this.form.querySelectorAll('input');
-      inputs.forEach(input => {
-        input.addEventListener('input', () => {
-          this.updateSaveButtonState();
-        });
+    if (this.saveButton) {
+      this.saveButton.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await this.handleSave();
       });
     }
   }
 
   /**
-   * Updates the save button state based on form changes and validation
-   * Enables button only when there are changes and form is valid
-   * @returns {void}
+   * Habilita/Deshabilita el botón Guardar en función de si hay campos vacíos
    */
   updateSaveButtonState() {
-    const hasChanges = this.hasFormChanges();
-    const isFormValid = this.isFormValid();
-    
-    // Enable button only if there are changes and form is valid
-    this.saveButton.disabled = !hasChanges || !isFormValid;
-    
-    // Keep button text always as "Guardar"
-    const btnText = this.saveButton.querySelector('.btn-text');
-    if (btnText) {
-      btnText.textContent = 'Guardar';
-    }
+    if (!this.form || !this.saveButton) return;
+    const name = document.getElementById('nombres')?.value?.trim();
+    const surname = document.getElementById('apellidos')?.value?.trim();
+    const age = document.getElementById('edad')?.value?.trim();
+    const email = document.getElementById('email')?.value?.trim();
+    const anyEmpty = !name || !surname || !age || !email;
+    this.saveButton.disabled = anyEmpty;
   }
 
   /**
-   * Checks if the form has any changes compared to original data
-   * @returns {boolean} True if form has changes, false otherwise
-   */
-  hasFormChanges() {
-    const currentData = this.getFormData();
-    return JSON.stringify(currentData) !== JSON.stringify(this.originalData);
-  }
-
-  /**
-   * Validates all form fields according to business rules
-   * @returns {boolean} True if all fields are valid, false otherwise
-   */
-  isFormValid() {
-    const inputs = this.form.querySelectorAll('input[required]');
-    let isValid = true;
-
-    inputs.forEach(input => {
-      const value = input.value.trim();
-      
-      // Basic validation
-      if (!value) {
-        isValid = false;
-        return;
-      }
-
-      // Specific validations
-      switch (input.name) {
-        case 'nombres':
-        case 'apellidos':
-          if (value.length < 2) isValid = false;
-          break;
-        case 'edad':
-          const age = parseInt(value);
-          if (isNaN(age) || age < 13 || age > 100) isValid = false;
-          break;
-        case 'email':
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailRegex.test(value)) isValid = false;
-          break;
-      }
-    });
-
-    return isValid;
-  }
-
-  /**
-   * Checks if the email being entered is different from the original
-   * This helps provide better user feedback about email changes
-   * @returns {boolean} True if email has changed, false otherwise
-   */
-  hasEmailChanged() {
-    const currentEmail = document.getElementById('email').value.trim();
-    const originalEmail = this.originalData.email || '';
-    return currentEmail !== originalEmail;
-  }
-
-  /**
-   * Extracts and formats data from form fields
-   * @returns {Object} Form data object with user information
-   * @returns {string} returns.name - User's first name
-   * @returns {string} returns.surname - User's last name
-   * @returns {number} returns.age - User's age
-   * @returns {string} returns.email - User's email address
-   */
-  getFormData() {
-    return {
-      name: document.getElementById('nombres').value.trim(),
-      surname: document.getElementById('apellidos').value.trim(),
-      age: parseInt(document.getElementById('edad').value),
-      email: document.getElementById('email').value.trim()
-    };
-  }
-
-  /**
-   * Handles the save action when user clicks save button
-   * Validates data, calls API, updates UI, shows feedback, and redirects to profile page
-   * @async
+   * Envía cambios del perfil al backend
    * @returns {Promise<void>}
    */
   async handleSave() {
     try {
-      // Show loading state
-      this.setLoadingState(true);
-
-      // Get form data
-      const userData = this.getFormData();
-
-      // Update user profile
-      let updatedUser;
-      if (this.currentUser._id === 'mock-user-id') {
-        // Mock save for testing
-        updatedUser = { ...this.currentUser, ...userData };
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API delay
-      } else {
-        // Real API call
-        updatedUser = await updateUserProfile(this.currentUser._id, userData);
-      }
-      
-      // Update current user data
-      this.currentUser = updatedUser;
-      this.originalData = { ...updatedUser };
-      
-      // Update display
-      this.populateForm(updatedUser);
-      
-      // Update button state
+      const name = document.getElementById('nombres')?.value?.trim();
+      const surname = document.getElementById('apellidos')?.value?.trim();
+      const age = Number(document.getElementById('edad')?.value);
+      const email = document.getElementById('email')?.value?.trim();
+      const payload = { name, surname, age, email };
+      const userId = this.currentUser?._id;
+      const res = await updateUserProfile(userId, payload);
+      if (!res) throw new Error('No se pudo guardar');
+      this.originalData = { ...this.originalData, ...payload };
       this.updateSaveButtonState();
-      
-      // Show success message
-      showSuccess('Perfil actualizado exitosamente');
-      
-      // Redirect to profile page after successful update
-      setTimeout(() => {
-        window.location.href = 'profile.html';
-      }, 1500); // Wait 1.5 seconds to let user see the success message
-      
+      showSuccess('Perfil actualizado');
+      setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 500);
     } catch (error) {
       console.error('Error saving profile:', error);
-      
-      // Show the error message directly from the backend
-      showError(error.message || 'Error al actualizar el perfil');
-    } finally {
-      this.setLoadingState(false);
+      showError('Error al guardar el perfil');
     }
   }
+}
 
-  /**
-   * Handles the cancel action when user clicks cancel button
-   * Shows confirmation dialog if there are unsaved changes
-   * @returns {void}
-   */
-  handleCancel() {
-    const hasChanges = this.hasFormChanges();
-    
-    if (hasChanges) {
-      if (confirm('¿Estás seguro de que quieres cancelar? Se perderán los cambios no guardados.')) {
-        this.goBack();
-      }
-    } else {
-      this.goBack();
-    }
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  try { new ProfileEditService(); } catch (error) { console.error('Error initializing ProfileEditService:', error); }
+  setupPasswordActions();
+});
 
-  /**
-   * Navigates back to the previous page
-   * Goes to profile page if came from there, otherwise to dashboard
-   * @returns {void}
-   */
-  goBack() {
-    // Navigate back to profile or dashboard
-    const referrer = document.referrer;
-    if (referrer.includes('profile.html')) {
-      window.location.href = 'profile.html';
-    } else {
-      window.location.href = 'dashboard.html';
-    }
-  }
+// ---------------- Password dropdown logic ----------------
+/** Limpia los campos y mensajes del dropdown de contraseña */
+function clearPasswordFields() {
+  const current = document.getElementById('pw-actual');
+  const next = document.getElementById('pw-nueva');
+  const confirm = document.getElementById('pw-confirmar');
+  if (current) current.value = '';
+  if (next) next.value = '';
+  if (confirm) confirm.value = '';
+  const err1 = document.getElementById('error-pw-actual');
+  const err2 = document.getElementById('error-pw-nueva');
+  const err3 = document.getElementById('error-pw-confirmar');
+  if (err1) err1.textContent = '';
+  if (err2) err2.textContent = '';
+  if (err3) err3.textContent = '';
+}
 
-  /**
-   * Sets the loading state of the save button
-   * Shows spinner and disables button during API calls
-   * @param {boolean} isLoading - Whether the button should show loading state
-   * @returns {void}
-   */
-  setLoadingState(isLoading) {
-    const btnText = this.saveButton.querySelector('.btn-text');
-    const spinner = this.saveButton.querySelector('.spinner');
-    
-    if (isLoading) {
-      this.saveButton.disabled = true;
-      btnText.textContent = 'Guardando...';
-      this.saveButton.classList.add('is-loading');
-      if (spinner) spinner.style.display = 'inline-block';
-    } else {
-      btnText.textContent = 'Guardar';
-      this.saveButton.classList.remove('is-loading');
-      if (spinner) spinner.style.display = 'none';
-      this.updateSaveButtonState();
-    }
-  }
-
+/** Cierra el dropdown de contraseña si está abierto */
+function closePasswordDropdown() {
+  const details = document.querySelector('.password-card');
+  if (details && details.open) details.open = false;
 }
 
 /**
- * Initialize the ProfileEditService when DOM is loaded
- * Creates a new instance of the service automatically with error handling
+ * Valida los campos del dropdown de contraseña
+ * @returns {boolean} true si todos los campos son válidos
  */
-document.addEventListener('DOMContentLoaded', () => {
+function validatePasswordFields() {
+  let valid = true;
+  const current = document.getElementById('pw-actual');
+  const next = document.getElementById('pw-nueva');
+  const confirm = document.getElementById('pw-confirmar');
+  const err1 = document.getElementById('error-pw-actual');
+  const err2 = document.getElementById('error-pw-nueva');
+  const err3 = document.getElementById('error-pw-confirmar');
+  if (!current.value) { err1.textContent = 'Requerido'; valid = false; } else { err1.textContent = ''; }
+  if (!next.value) { err2.textContent = 'Requerido'; valid = false; } else if (next.value.length < 8) { err2.textContent = 'Mínimo 8 caracteres'; valid = false; } else { err2.textContent = ''; }
+  if (!confirm.value) { err3.textContent = 'Requerido'; valid = false; } else if (confirm.value !== next.value) { err3.textContent = 'Las contraseñas no coinciden'; valid = false; } else { err3.textContent = ''; }
+  return valid;
+}
+
+/**
+ * Envía la solicitud de cambio de contraseña al backend
+ * @returns {Promise<void>}
+ */
+async function submitPasswordChange() {
+  const savePw = document.getElementById('savePw');
+  const current = document.getElementById('pw-actual').value;
+  const next = document.getElementById('pw-nueva').value;
+  const API_BASE = import.meta.env.VITE_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+  const token = getToken();
+  if (!token) { showError('No autenticado. Inicia sesión.'); return; }
+  savePw.classList.add('is-loading');
   try {
-    new ProfileEditService();
-  } catch (error) {
-    console.error('Error initializing ProfileEditService:', error);
+    const res = await fetch(`${API_BASE}/users/change-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ currentPassword: current, newPassword: next })
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'No se pudo actualizar la contraseña');
+    }
+    showSuccess('Contraseña actualizada');
+    clearPasswordFields();
+    closePasswordDropdown();
+    setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 1000);
+  } catch (e) {
+    console.error(e);
+    showError(e.message || 'Error al actualizar');
+  } finally {
+    savePw.classList.remove('is-loading');
   }
-});
+}
+
+/** Suscribe acciones del dropdown de contraseña */
+function setupPasswordActions() {
+  const cancelPw = document.getElementById('cancelPw');
+  const savePw = document.getElementById('savePw');
+  if (cancelPw) {
+    cancelPw.addEventListener('click', () => { clearPasswordFields(); closePasswordDropdown(); showInfo('Edición de contraseña cancelada'); });
+  }
+  if (savePw) {
+    savePw.addEventListener('click', async () => { if (!validatePasswordFields()) return; await submitPasswordChange(); });
+  }
+}

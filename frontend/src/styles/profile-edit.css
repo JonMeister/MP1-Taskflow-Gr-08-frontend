@@ -47,51 +47,26 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Main ---------- */
-.profile-edit-main {
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-#editProfileForm {
-  width: 100%;
-  max-width: 500px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
+.profile-edit-main { display: flex; justify-content: center; padding: 2rem 1rem; }
+#editProfileForm { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 1.5rem; }
 
 /* ---------- Profile Card ---------- */
-.profile-card {
-  text-align: center;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 2rem 1rem;
-  background: #ffffff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-}
-
-.avatar {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 10px;
-  border-radius: 50%;
-  background: #f59e0b;
-  color: #0f172a;
-  font-size: 2rem;
-  font-weight: bold;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+.profile-card { text-align: center; border: 1px solid #ddd; border-radius: 12px; padding: 2rem 1rem; background: #ffffff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); }
+.avatar { width: 80px; height: 80px; margin: 0 auto 10px; border-radius: 50%; background: #f59e0b; color: #0f172a; font-size: 2rem; font-weight: bold; position: relative; display: flex; align-items: center; justify-content: center; }
 .username { font-size: 1.2rem; font-weight: 600; }
 .email { font-size: 0.9rem; color: #555; }
 
 /* ---------- Cards ---------- */
 .card { border: 1px solid #ddd; border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; background: #ffffff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); }
 .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+
+/* Password dropdown styles */
+.password-card { border: 1px solid #ddd; border-radius: 12px; background:#fff; box-shadow: 0 6px 20px rgba(0,0,0,0.06); padding: 0.6rem 1rem; }
+.password-card[open] { padding-bottom: 1rem; }
+.pw-summary { list-style: none; cursor: pointer; font-weight: 700; padding: 0.4rem 0; color:#0f172a; }
+.pw-summary::-webkit-details-marker { display: none; }
+.password-fields { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.6rem; }
+.password-actions { display:flex; justify-content:center; gap:12px; margin-top: 0.6rem; }
 
 /* ---------- Inputs ---------- */
 .form-group { display: flex; flex-direction: column; gap: 2px; }
