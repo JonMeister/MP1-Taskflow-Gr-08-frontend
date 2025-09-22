@@ -1,0 +1,41 @@
+/* Dashboard Modular CSS - Main Entry Point */
+/* Import all component styles */
+
+/* Header */
+@import url('./components/dashboard-header.css');
+
+/* Base and Layout */
+@import url('./components/dashboard-base.css');
+
+/* Summary Cards */
+@import url('./components/summary-cards.css');
+
+/* Search and Filter */
+@import url('./components/search-filter.css');
+
+/* Buttons */
+@import url('./components/buttons.css');
+
+/* Task Modal */
+@import url('./components/task-modal.css');
+
+/* Forms */
+@import url('./components/forms.css');
+
+/* Task Cards */
+@import url('./components/task-cards.css');
+
+/* Kanban Board */
+@import url('./components/kanban-board.css');
+
+/* List View */
+@import url('./components/list-view.css');
+
+/* Status and Priority */
+@import url('./components/status-priority.css');
+
+/* Notifications */
+@import url('./components/notifications.css');
+
+/* Responsive Design */
+@import url('./components/responsive.css');

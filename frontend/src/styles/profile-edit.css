@@ -88,6 +88,14 @@ input:focus { border-color: #1a73e8; outline: none; }
 .toast.info { background: #2196F3 !important; }
 
 /* ---------------- Responsive: Profile Edit ---------------- */
+
+/* Desktop - Make profile wider on large screens */
+@media (min-width: 1200px) {
+  #editProfileForm { max-width: 600px; }
+  .profile-card { padding: 2.5rem 1.5rem; }
+  .avatar { width: 90px; height: 90px; font-size: 2.2rem; }
+}
+
 @media (max-width: 768px) {
   .profile-edit-main { padding: 1.25rem 0.75rem; }
   #editProfileForm { max-width: 100%; gap: 1.2rem; }
