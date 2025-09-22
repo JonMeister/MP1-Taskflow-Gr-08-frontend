@@ -39,40 +39,33 @@ class AppFooter extends HTMLElement {
     style.textContent = `
       .footer-header {
         width: 100%;
-        padding: 2.25em 2em;
-        margin-top: auto;
+        padding: 0; /* full-width */
+        margin-top: auto; /* sit at the end of flex column */
         background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 40%, #1e40af 100%);
         color: #f8fafc;
-        position: relative;
-        bottom: 0;
-        box-shadow: 0 -8px 24px rgba(2, 6, 23, 0.15) inset;
+        position: static; /* not fixed; won't cover content */
       }
 
-      .footer-content { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items:start; max-width:1200px; margin:0 auto; gap: 2.25em; }
+      .footer-content { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items:center; max-width:1200px; margin:0 auto; gap: 0.9rem; padding: 0.9rem 1rem; }
 
       .footer-section {}
 
       .footer-section h4 {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         letter-spacing: 0.5px;
         text-transform: uppercase;
         font-weight: 700;
-        margin: 0 0 0.75em 0;
+        margin: 0 0 0.5em 0;
         color: #e2e8f0;
-        border-bottom: 2px solid rgba(226, 232, 240, 0.25);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.25);
         display: inline-block;
-        padding-bottom: 4px;
+        padding-bottom: 2px;
       }
 
       .footer-section p,
-      .footer-section li {
-        font-size: 0.95em;
-        color: #e5edf7;
-        margin: 0.35em 0;
-        line-height: 1.6;
-      }
+      .footer-section li { font-size: 0.9em; color: #e5edf7; margin: 0.25em 0; line-height: 1.4; }
 
-      .footer-link { color:#fefefe; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,0.35); }
+      .footer-link { color:#fefefe; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,0.35); font-weight:600; }
       .footer-link:hover { color:#fff; border-bottom-color: rgba(255,255,255,0.6); }
 
       .footer-section a {
@@ -112,9 +105,9 @@ class AppFooter extends HTMLElement {
       .team-list li { margin: 6px 0; }
 
       /* Responsive */
-      @media (max-width: 1024px) { .footer-content { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr; text-align:left; gap:1.75em; } .footer-header { padding: 1.75em 1.25em; } }
-      @media (max-width: 480px) { .footer-header { padding: 1.5em 1em; } .footer-section p, .footer-section li { font-size: 0.9em; } }
+      @media (max-width: 1024px) { .footer-content { grid-template-columns: repeat(2,1fr); } }
+      @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr; text-align:left; gap:0.75rem; } .footer-header { padding: 0.9rem 1rem; } }
+      @media (max-width: 480px) { .footer-header { padding: 0.8rem 0.9rem; } .footer-section p, .footer-section li { font-size: 0.88em; } }
     `;
 
     this.appendChild(style);

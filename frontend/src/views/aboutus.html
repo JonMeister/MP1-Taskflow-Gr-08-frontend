@@ -45,12 +45,48 @@
       </section>
 
       <section>
-        <a href="landing.html" style="display:inline-block; background:#0ea5e9; color:#fff; padding:12px 16px; border-radius:8px; text-decoration:none;">Volver a inicio</a>
+        <button id="btn-volver" style="display:inline-block; background:#0ea5e9; color:#fff; padding:12px 16px; border-radius:8px; border:none; cursor:pointer;">Volver</button>
       </section>
     </div>
   </main>
 
   <app-footer></app-footer>
+  <script>
+    (function(){
+      const btn = document.getElementById('btn-volver');
+      if (!btn) return;
+
+      // Decide destino: si hay referrer, úsalo; si no, según auth
+      btn.addEventListener('click', () => {
+        const hasReferrer = document.referrer && document.referrer !== location.href;
+        if (hasReferrer) {
+          // Si viene de la misma app, vuelve atrás
+          history.back();
+          return;
+        }
+
+        // Fallback según estado de autenticación
+        const token = localStorage.getItem('authToken');
+        if (token) {
+          window.location.href = '../views/dashboard.html';
+        } else {
+          // Si no está logueado, intenta volver a páginas públicas
+          // Preferir login si el usuario venía desde ahí, de lo contrario landing
+          const lastPath = sessionStorage.getItem('lastPublicPath');
+          if (lastPath === 'login') {
+            window.location.href = '../views/login.html';
+          } else {
+            window.location.href = '../views/landing.html';
+          }
+        }
+      });
+
+      // Guardar pista ligera cuando el usuario visita páginas públicas (login/landing)
+      const path = (location.pathname || '').toLowerCase();
+      if (path.includes('login.html')) sessionStorage.setItem('lastPublicPath','login');
+      if (path.includes('landing.html')) sessionStorage.setItem('lastPublicPath','landing');
+    })();
+  </script>
 </body>
 </html>
 

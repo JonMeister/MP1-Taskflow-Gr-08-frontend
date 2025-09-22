@@ -5,7 +5,9 @@
   <title>Editar Perfil</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/globals.css">
+  <link rel="stylesheet" href="../styles/profile-header.css">
   <link rel="stylesheet" href="../styles/profile-edit.css">
   <link rel="stylesheet" href="../styles/notifications.css">
 
@@ -14,20 +16,22 @@
 <body>
   <!-- Header -->
   <header class="settings-header">
-    <button class="cancel-button">
-      <span>← Cancelar</span>
-    </button>
+    <div class="header-left">
+      <a class="brand" aria-label="TaskFlow">
+        <img src="/logo.png" alt="TaskFlow" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">TaskFlow</span>
+          <span class="brand-tagline">Organiza tu vida</span>
+        </div>
+      </a>
+    </div>
     <h1>Editar perfil</h1>
-    <button id="saveButton" class="save-button">
-      <span class="btn-text">Guardar</span>
-      <span class="spinner" aria-hidden="true"></span>
-    </button>
+    <div></div>
   </header>
 
   <!-- Main -->
   <main class="profile-edit-main">
     <form id="editProfileForm" novalidate>
-      
       <!-- Avatar -->
       <section class="profile-card">
         <div class="avatar">
@@ -64,6 +68,15 @@
           <span class="error-msg" id="error-email" aria-live="polite"></span>
         </div>
       </section>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button type="button" class="cancel-button" id="cancelButton">Cancelar</button>
+        <button id="saveButton" class="save-button" type="submit">
+          <span class="btn-text">Guardar</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <!-- Disclaimer -->
       <p class="disclaimer">

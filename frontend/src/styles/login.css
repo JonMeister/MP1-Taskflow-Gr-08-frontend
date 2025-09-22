@@ -14,20 +14,20 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem 0;
+    padding: 3rem 0;
 }
 
 .login-title {
     color: #333;
-    font-size: 25px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
 }
 
 .login-subtitle {
     color: #666;
-    font-size: 18px;
-    margin-bottom: 12px;
+    font-size: 20px;
+    margin-bottom: 16px;
 }
 
 /* Links */
