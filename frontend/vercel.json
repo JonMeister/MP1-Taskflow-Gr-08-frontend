@@ -8,6 +8,9 @@
     { "source": "/forgot-password", "destination": "/src/views/forgot-password.html" },
     { "source": "/reset-password", "destination": "/src/views/reset-password.html" },
     { "source": "/settings", "destination": "/src/views/settings.html" },
-    { "source": "/signup", "destination": "/src/views/signup.html" }
+    { "source": "/signup", "destination": "/src/views/signup.html" },
+    { "source": "/aboutus", "destination": "/src/views/aboutus.html" },
+    { "source": "/about", "destination": "/src/views/aboutus.html" },
+    { "source": "/about-us", "destination": "/src/views/aboutus.html" }
   ]
 }
