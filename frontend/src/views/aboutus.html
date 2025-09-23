@@ -98,9 +98,9 @@
           // Preferir login si el usuario venía desde ahí, de lo contrario landing
           const lastPath = sessionStorage.getItem('lastPublicPath');
           if (lastPath === 'login') {
-            window.location.href = '../views/login.html';
+            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/login.html' : '/login';
           } else {
-            window.location.href = '../views/landing.html';
+            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/landing.html' : '/';
           }
         }
       });
