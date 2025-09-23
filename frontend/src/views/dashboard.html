@@ -8,8 +8,8 @@
     <link rel="icon" type="image/png" href="../assets/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles/globals.css" />
-    <link rel="stylesheet" href="../styles/dashboard.css">
-    <link rel="stylesheet" href="../styles/notifications.css">
+    <link rel="stylesheet" href="../styles/dashboard-modular.css">
+
 
     <script type="module" src="../components/footer.js"></script>
     <script type="module" src="../services/dashboard.js"></script>
@@ -67,8 +67,8 @@
         <main>
         <section class="summary">
             <div class="summary-container">
-                <div class="summary-desc">Resumen de actividades</div>
-                <div style="font-size:0.9rem; color:#888; margin-bottom:12px;">Estado actual de tus tareas</div>
+                <div class="summary-desc"><strong>Resumen de actividades</strong></div>
+                <div style="font-size:0.9rem; color:#888; margin-bottom:12px;"><strong>Estado actual de tus tareas</strong></div>
                 <div class="cards">
                     <div class="card card-pending">
                         <div class="card-count">0</div>
@@ -191,6 +191,29 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Delete Task Confirmation Modal -->
+    <div id="task-modal-delete" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Eliminación</h3>
+                <button class="modal-close" id="modal-close-delete">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar esta tarea?</p>
+                <p class="delete-warning">Esta acción no se puede deshacer.</p>
+            </div>
+            
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancel-delete-task">Cancelar</button>
+                <button type="button" class="btn-danger" id="submit-delete-task">
+                    <span class="spinner"></span>
+                    <span class="button-text">Eliminar Tarea</span>
+                </button>
+            </div>
         </div>
     </div>
 

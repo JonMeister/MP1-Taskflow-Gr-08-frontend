@@ -1,0 +1,166 @@
+/* Responsive Design Component */
+@media (max-width: 800px) {
+    /* Stack kanban columns on small screens */
+    .kanban-board {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cards { flex-direction: column; }
+    .container { padding: 0 8px; }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .tasks-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .tasks-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .datetime-inputs {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .custom-datetime-picker {
+        left: -10px;
+        right: -10px;
+    }
+    
+    /* Responsive Kanban - Vertical sections with horizontal tasks and individual scroll */
+    .view-kanban .kanban-board {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+    }
+    
+    .view-kanban .kanban-column {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .view-kanban .kanban-header {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #e9ecef;
+        flex-shrink: 0;
+        width: 100%;
+    }
+    
+    .view-kanban .kanban-tasks {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex: 1;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 8px;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .view-kanban .task-card {
+        flex: 0 0 250px;
+        scroll-snap-align: start;
+        min-width: 250px;
+        max-width: 250px;
+        width: 250px;
+        min-height: 200px;
+        max-height: 300px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    /* Scrollbar styling for better UX */
+    .view-kanban .kanban-tasks::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .view-kanban .kanban-tasks::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+    
+    .view-kanban .kanban-tasks::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+    }
+    
+    .view-kanban .kanban-tasks::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+    }
+    
+    /* Responsive List View */
+    .task-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .task-row-content {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .task-row-meta {
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .task-row-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    /* Empty state responsive */
+    #empty-state {
+        padding: 20px 15px;
+        min-height: 250px;
+    }
+    
+    #empty-state h2 {
+        font-size: 1.5rem;
+    }
+    
+    #empty-state p {
+        font-size: 1rem;
+        margin-bottom: 24px;
+    }
+    
+    .add-task-btn {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+}

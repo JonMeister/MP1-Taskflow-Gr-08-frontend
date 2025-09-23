@@ -1,0 +1,28 @@
+/* Search and Filter Component */
+.search-filter { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 24px; 
+}
+
+.search-box { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    background: #fff; 
+    border: 1px solid #ccc; 
+    border-radius: 8px; 
+    padding: 8px 12px; 
+}
+
+.search-box input { 
+    border: none; 
+    outline: none; 
+    width: 100%; 
+    font-size: 1rem; 
+    background: transparent; 
+}
+
+.search-icon { margin-right: 8px; color: #888; }
+.filters-btn { display: flex; align-items: center; gap: 6px; }

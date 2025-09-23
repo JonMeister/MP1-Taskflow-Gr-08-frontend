@@ -239,9 +239,20 @@ main {
 
 /* Error messages */
 .error-message {
-  color: red;
+  color: #dc3545;
   font-size: 0.85em;
-  margin-top: 4px;
+  margin-top: 6px;
+  display: block;
+  min-height: 20px;
+  font-weight: 500;
+  padding: 4px 8px;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.error-message:empty {
   display: none;
 }
 

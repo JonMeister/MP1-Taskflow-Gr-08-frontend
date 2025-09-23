@@ -1,0 +1,50 @@
+/* Notifications Component */
+/* Universal Notification System */
+.app-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 1100;
+  max-width: 350px;
+  word-wrap: break-word;
+}
+
+.app-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Notification Types */
+.app-notification.success {
+  background: #10b981;
+  color: #ffffff;
+  border-left: 4px solid #059669;
+}
+
+.app-notification.error {
+  background: #ef4444;
+  color: #ffffff;
+  border-left: 4px solid #dc2626;
+}
+
+.app-notification.warning {
+  background: #f59e0b;
+  color: #ffffff;
+  border-left: 4px solid #d97706;
+}
+
+.app-notification.info {
+  background: #3b82f6;
+  color: #ffffff;
+  border-left: 4px solid #2563eb;
+}
