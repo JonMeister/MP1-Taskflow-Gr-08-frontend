@@ -140,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadEditForm();
   setupLogout();
   setupBackButton();
+  setupDeleteAccountModal();
 
   const editBtn = document.getElementById("editProfileButton");
 
@@ -206,5 +207,265 @@ function setupCollapsibleAbout() {
 
   // Set initial icon
   icon.textContent = '▶';
+}
+
+/**
+ * Sets up the delete account modal functionality
+ * 
+ * @function setupDeleteAccountModal
+ * @returns {void}
+ */
+function setupDeleteAccountModal() {
+  const deleteBtn = document.getElementById("deleteAccountButton");
+  const modal = document.getElementById("deleteAccountModal");
+  const closeBtn = document.getElementById("closeDeleteModal");
+  const cancelBtn = document.getElementById("cancelDelete");
+  const confirmBtn = document.getElementById("confirmDelete");
+  const passwordInput = document.getElementById("deletePassword");
+  const confirmationInput = document.getElementById("deleteConfirmation");
+
+  if (!deleteBtn || !modal) return;
+
+  // Open modal when delete button is clicked
+  deleteBtn.addEventListener("click", () => {
+    modal.style.display = "flex";
+    passwordInput.value = "";
+    confirmationInput.value = "";
+    clearDeleteModalErrors();
+    updateDeleteButtonState();
+  });
+
+  // Close modal handlers
+  const closeModal = () => {
+    modal.style.display = "none";
+    passwordInput.value = "";
+    confirmationInput.value = "";
+    clearDeleteModalErrors();
+  };
+
+  closeBtn.addEventListener("click", closeModal);
+  cancelBtn.addEventListener("click", closeModal);
+
+  // Close modal when clicking outside
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  // Real-time validation
+  passwordInput.addEventListener("input", updateDeleteButtonState);
+  confirmationInput.addEventListener("input", updateDeleteButtonState);
+
+  // Confirm deletion
+  confirmBtn.addEventListener("click", handleAccountDeletion);
+}
+
+/**
+ * Updates the delete button state based on form validation
+ * 
+ * @function updateDeleteButtonState
+ * @returns {void}
+ */
+function updateDeleteButtonState() {
+  const passwordInput = document.getElementById("deletePassword");
+  const confirmationInput = document.getElementById("deleteConfirmation");
+  const confirmBtn = document.getElementById("confirmDelete");
+
+  if (!passwordInput || !confirmationInput || !confirmBtn) return;
+
+  const passwordValid = passwordInput.value.trim().length > 0;
+  const confirmationValid = confirmationInput.value.trim() === "ELIMINAR MI CUENTA DEFINITIVAMENTE";
+
+  confirmBtn.disabled = !(passwordValid && confirmationValid);
+}
+
+/**
+ * Clears error messages in the delete modal
+ * 
+ * @function clearDeleteModalErrors
+ * @returns {void}
+ */
+function clearDeleteModalErrors() {
+  const passwordError = document.getElementById("error-delete-password");
+  const confirmationError = document.getElementById("error-delete-confirmation");
+
+  if (passwordError) passwordError.textContent = "";
+  if (confirmationError) confirmationError.textContent = "";
+
+  // Remove error classes
+  const passwordInput = document.getElementById("deletePassword");
+  const confirmationInput = document.getElementById("deleteConfirmation");
+
+  if (passwordInput) passwordInput.classList.remove("error");
+  if (confirmationInput) confirmationInput.classList.remove("error");
+}
+
+/**
+ * Handles the account deletion process
+ * 
+ * @function handleAccountDeletion
+ * @returns {Promise<void>}
+ */
+async function handleAccountDeletion() {
+  const passwordInput = document.getElementById("deletePassword");
+  const confirmationInput = document.getElementById("deleteConfirmation");
+  const confirmBtn = document.getElementById("confirmDelete");
+
+  if (!passwordInput || !confirmationInput || !confirmBtn) return;
+
+  const password = passwordInput.value.trim();
+  const confirmation = confirmationInput.value.trim();
+
+  // Validate inputs
+  if (!password) {
+    showDeleteError("error-delete-password", "La contraseña es requerida", passwordInput);
+    return;
+  }
+
+  if (confirmation !== "ELIMINAR MI CUENTA DEFINITIVAMENTE") {
+    showDeleteError("error-delete-confirmation", "Debes escribir exactamente: ELIMINAR MI CUENTA DEFINITIVAMENTE", confirmationInput);
+    return;
+  }
+
+  // Show loading state
+  confirmBtn.disabled = true;
+  confirmBtn.textContent = "Eliminando...";
+
+  try {
+    // First verify password
+    const passwordValid = await verifyPassword(password);
+    if (!passwordValid) {
+      showDeleteError("error-delete-password", "Contraseña incorrecta", passwordInput);
+      return;
+    }
+
+    // If password is valid, proceed with account deletion
+    await deleteUserAccount();
+    
+  } catch (error) {
+    console.error("Error during account deletion:", error);
+    showError("Error al eliminar la cuenta. Inténtalo de nuevo.");
+  } finally {
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = "Eliminar cuenta permanentemente";
+  }
+}
+
+/**
+ * Verifies the user's password
+ * 
+ * @function verifyPassword
+ * @param {string} password - The password to verify
+ * @returns {Promise<boolean>} True if password is correct
+ */
+async function verifyPassword(password) {
+  try {
+    const API_BASE = import.meta.env.VITE_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+    const token = getToken();
+    
+    if (!token) {
+      throw new Error("No autenticado");
+    }
+
+    const response = await fetch(`${API_BASE}/users/change-password`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'Authorization': `Bearer ${token}` 
+      },
+      body: JSON.stringify({ 
+        currentPassword: password, 
+        newPassword: password 
+      })
+    });
+
+    return response.ok;
+  } catch (error) {
+    console.error("Error verifying password:", error);
+    return false;
+  }
+}
+
+/**
+ * Deletes the user account
+ * 
+ * @function deleteUserAccount
+ * @returns {Promise<void>}
+ */
+async function deleteUserAccount() {
+  try {
+    const API_BASE = import.meta.env.VITE_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+    const token = getToken();
+    
+    if (!token) {
+      throw new Error("No autenticado");
+    }
+
+    // First get the user ID from the token or profile
+    const profileResponse = await fetch(`${API_BASE}/users/me`, {
+      method: 'GET',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'Authorization': `Bearer ${token}` 
+      }
+    });
+
+    if (!profileResponse.ok) {
+      throw new Error("No se pudo obtener el perfil del usuario");
+    }
+
+    const userProfile = await profileResponse.json();
+    const userId = userProfile._id;
+
+    if (!userId) {
+      throw new Error("ID de usuario no encontrado");
+    }
+
+    // Now delete the account using the user ID
+    const response = await fetch(`${API_BASE}/users/${userId}`, {
+      method: 'DELETE',
+      headers: { 
+        'Content-Type': 'application/json', 
+        'Authorization': `Bearer ${token}` 
+      }
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || "Error al eliminar la cuenta");
+    }
+
+    // Success - clear local storage and redirect
+    localStorage.removeItem("authToken");
+    showSuccess("Cuenta eliminada exitosamente");
+    
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 2000);
+
+  } catch (error) {
+    console.error("Error deleting account:", error);
+    throw error;
+  }
+}
+
+/**
+ * Shows error message in the delete modal
+ * 
+ * @function showDeleteError
+ * @param {string} errorId - The error element ID
+ * @param {string} message - The error message
+ * @param {HTMLElement} input - The input element to mark as error
+ * @returns {void}
+ */
+function showDeleteError(errorId, message, input) {
+  const errorElement = document.getElementById(errorId);
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
+  if (input) {
+    input.classList.add("error");
+  }
 }
 
