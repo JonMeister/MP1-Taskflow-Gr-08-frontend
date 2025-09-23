@@ -17,7 +17,7 @@
  * - Delete tasks
  */
 
-import {requireAuth} from './utils.js';
+import {requireAuth, getLoginHref} from './utils.js';
 import {fetchTasks, createTask, editTask, fetchDeleteTask} from '../api/apiTasks.js';
 import {showSuccess, showError, showGreeting} from './notifications.js';
 
@@ -1154,7 +1154,7 @@ function logout() {
   
   // Redirect to login after a brief delay
   setTimeout(() => {
-    window.location.href = "login.html";
+    window.location.href = getLoginHref();
   }, 1000);
 }
 

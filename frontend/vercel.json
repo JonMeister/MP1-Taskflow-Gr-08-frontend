@@ -3,6 +3,7 @@
     { "source": "/", "destination": "/src/views/landing.html" },
     { "source": "/landing", "destination": "/src/views/landing.html" },
     { "source": "/login", "destination": "/src/views/login.html" },
+    { "source": "/login.html", "destination": "/src/views/login.html" },
     { "source": "/register", "destination": "/src/views/register.html" },
     { "source": "/dashboard", "destination": "/src/views/dashboard.html" },
     { "source": "/profile", "destination": "/src/views/profile.html" },
