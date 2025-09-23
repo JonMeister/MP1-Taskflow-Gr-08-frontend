@@ -5,6 +5,8 @@
     { "source": "/login", "destination": "/src/views/login.html" },
     { "source": "/register", "destination": "/src/views/register.html" },
     { "source": "/dashboard", "destination": "/src/views/dashboard.html" },
+    { "source": "/profile", "destination": "/src/views/profile.html" },
+    { "source": "/profile-edit", "destination": "/src/views/profile-edit.html" },
     { "source": "/forgot-password", "destination": "/src/views/forgot-password.html" },
     { "source": "/reset-password", "destination": "/src/views/reset-password.html" },
     { "source": "/settings", "destination": "/src/views/settings.html" },
