@@ -6,6 +6,7 @@ export const APP_CONFIG = {
     name: 'TaskFlow',
     version: '1.2.0',
 
+  
     developer: 'NovaFive',
     
     // Contact information
