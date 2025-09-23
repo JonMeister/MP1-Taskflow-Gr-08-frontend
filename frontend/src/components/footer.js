@@ -24,7 +24,7 @@ class AppFooter extends HTMLElement {
           <p>Versión ${APP_CONFIG.version}</p>
         </div>
         <div class="footer-section">
-          <a class="footer-link" href="/src/views/aboutus.html" aria-label="Ir a Sobre nosotros">Sobre nosotros</a>
+          <a class="footer-link" href="/aboutus" aria-label="Ir a Sobre nosotros">Sobre nosotros</a>
         </div>
         <div class="footer-section">
           <p>Contacto: <a href="mailto:${APP_CONFIG.contact.email}">${APP_CONFIG.contact.email}</a></p>
