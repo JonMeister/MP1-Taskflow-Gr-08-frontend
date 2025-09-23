@@ -92,7 +92,7 @@
         // Fallback según estado de autenticación
         const token = localStorage.getItem('authToken');
         if (token) {
-          window.location.href = '../views/dashboard.html';
+            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/dashboard.html' : '/dashboard';
         } else {
           // Si no está logueado, intenta volver a páginas públicas
           // Preferir login si el usuario venía desde ahí, de lo contrario landing
