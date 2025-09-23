@@ -724,6 +724,139 @@ function setupTaskModal() {
   
   // Custom DateTime Picker functionality
   setupCustomDateTimePicker();
+
+  // Ensure datetime picker scrolls into view on open in small screens
+  const displayInput = document.getElementById('task-due-date-display');
+  const picker = document.getElementById('datetime-picker');
+  if (displayInput && picker) {
+    displayInput.addEventListener('click', () => {
+      setTimeout(() => {
+        try {
+          picker.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        } catch (_) {}
+      }, 50);
+    });
+  }
+
+  // Ensure we use the single combined Date+Time control (custom picker)
+  // Clean up any previously injected native split inputs
+  const nativeDate = document.getElementById('task-date-native');
+  const nativeTime = document.getElementById('task-time-native');
+  if (nativeDate) nativeDate.remove();
+  if (nativeTime) nativeTime.remove();
+  const container = document.querySelector('.custom-datetime-container');
+  if (container) container.style.display = '';
+
+  // On small screens, prefer a single native datetime-local input to avoid UI clipping
+  if (window.matchMedia('(max-width: 800px)').matches) {
+    enableNativeDatetimeFallback();
+  }
+}
+
+/**
+ * Enables native datetime-local input on small screens and keeps hidden ISO value synced.
+ */
+function enableNativeDatetimeFallback() {
+  const container = document.querySelector('.custom-datetime-container');
+  const hiddenInput = document.getElementById('task-due-date');
+  const displayInput = document.getElementById('task-due-date-display');
+  if (!container || !hiddenInput) return;
+
+  // Avoid duplicating
+  if (document.getElementById('task-due-native')) return;
+
+  // Hide custom trigger/picker
+  container.style.display = 'none';
+
+  // Create native input
+  const native = document.createElement('input');
+  native.type = 'datetime-local';
+  native.id = 'task-due-native';
+  native.required = true;
+  native.style.width = '100%';
+
+  // Seed value if exists
+  if (hiddenInput.value) {
+    try {
+      const d = new Date(hiddenInput.value);
+      native.value = d.toISOString().slice(0,16);
+    } catch (_) {}
+  }
+
+  // Insert before error message
+  const error = document.getElementById('date-error');
+  (error ? error.parentElement : container.parentElement).insertBefore(native, error || container.nextSibling);
+
+  // Sync on change
+  native.addEventListener('change', () => {
+    const v = native.value; // yyyy-MM-ddTHH:mm
+    if (v) {
+      const iso = new Date(v).toISOString();
+      hiddenInput.value = iso;
+      if (displayInput) displayInput.value = new Date(iso).toLocaleString('es-ES');
+    }
+  });
+}
+
+/**
+ * Replaces custom picker with two native inputs: date and time.
+ * Keeps ISO value synced to hidden `task-due-date` and updates display.
+ */
+function enableSplitNativeDateTime() {
+  const container = document.querySelector('.custom-datetime-container');
+  const hiddenInput = document.getElementById('task-due-date');
+  const displayInput = document.getElementById('task-due-date-display');
+  const error = document.getElementById('date-error');
+  if (!container || !hiddenInput) return;
+
+  if (document.getElementById('task-date-native') || document.getElementById('task-time-native')) return;
+
+  // Hide custom picker UI
+  container.style.display = 'none';
+
+  // Build inputs
+  const dateLabel = document.createElement('label');
+  dateLabel.textContent = 'Fecha:';
+  dateLabel.setAttribute('for', 'task-date-native');
+  const dateInput = document.createElement('input');
+  dateInput.type = 'date';
+  dateInput.id = 'task-date-native';
+  dateInput.required = true;
+
+  const timeLabel = document.createElement('label');
+  timeLabel.textContent = 'Hora:';
+  timeLabel.setAttribute('for', 'task-time-native');
+  const timeInput = document.createElement('input');
+  timeInput.type = 'time';
+  timeInput.id = 'task-time-native';
+  timeInput.required = true;
+
+  // Seed values from hidden
+  if (hiddenInput.value) {
+    const d = new Date(hiddenInput.value);
+    dateInput.value = d.toISOString().slice(0, 10);
+    timeInput.value = d.toTimeString().slice(0, 5);
+  }
+
+  const host = error ? error.parentElement : container.parentElement;
+  host.insertBefore(dateLabel, error || container.nextSibling);
+  host.insertBefore(dateInput, error || container.nextSibling);
+  host.insertBefore(timeLabel, error || container.nextSibling);
+  host.insertBefore(timeInput, error || container.nextSibling);
+
+  function syncHiddenFromNative() {
+    const d = dateInput.value;
+    const t = timeInput.value;
+    if (!d || !t) return;
+    const combined = new Date(`${d}T${t}`);
+    const now = new Date();
+    hiddenInput.value = combined.toISOString();
+    if (displayInput) displayInput.value = combined.toLocaleString('es-ES');
+    if (error) error.textContent = combined <= now ? 'La fecha debe ser futura' : '';
+  }
+
+  dateInput.addEventListener('change', syncHiddenFromNative);
+  timeInput.addEventListener('change', syncHiddenFromNative);
 }
 
 /**
