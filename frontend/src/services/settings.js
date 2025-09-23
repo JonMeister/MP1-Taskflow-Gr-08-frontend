@@ -405,10 +405,8 @@ async function deleteUserAccount() {
     const token = getToken();
     
     if (!token) {
-      throw new Error("No autenticado");<<<<<<< hotfix/routes
-451
+      throw new Error("No autenticado");
  
-
     }
 
     // First get the user ID from the token or profile
