@@ -1,4 +1,4 @@
-import {getToken} from '../services/utils';
+import {getToken, getLoginHref} from '../services/utils.js';
 
 /**
  * API Base URL used for all requests.
@@ -26,7 +26,7 @@ export async function handleApiResponse(response, operation) {
   if (response.status === 401) {
     alert("Tu sesión ha expirado. Inicia sesión de nuevo.");
     localStorage.removeItem("authToken");
-    setTimeout(() => window.location.href = "login.html", 2000);
+    setTimeout(() => window.location.href = getLoginHref(), 2000);
     throw new Error("Unauthorized");
   }
 
