@@ -142,6 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
   setupBackButton();
   setupDeleteAccountModal();
 
+  // Track last private path for smarter back navigation
+  try {
+    sessionStorage.setItem('lastPrivatePath', 'profile');
+  } catch (_) {}
+
   const editBtn = document.getElementById("editProfileButton");
 
   if (editBtn) {

@@ -77,6 +77,7 @@
   <app-footer></app-footer>
   <script>
     (function(){
+      const isDev = window.location.hostname === 'localhost';
       const btn = document.getElementById('btn-volver');
       if (!btn) return;
 
@@ -89,26 +90,32 @@
           return;
         }
 
-        // Fallback según estado de autenticación
+        // Fallback según estado de autenticación y última página vista
         const token = localStorage.getItem('authToken');
+        const lastPriv = sessionStorage.getItem('lastPrivatePath');
+        if (token && lastPriv === 'profile') {
+          window.location.href = isDev ? '/src/views/profile.html' : '/profile';
+          return;
+        }
         if (token) {
-            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/dashboard.html' : '/dashboard';
+            window.location.href = isDev ? '/src/views/dashboard.html' : '/dashboard';
         } else {
           // Si no está logueado, intenta volver a páginas públicas
           // Preferir login si el usuario venía desde ahí, de lo contrario landing
           const lastPath = sessionStorage.getItem('lastPublicPath');
           if (lastPath === 'login') {
-            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/login.html' : '/login';
+            window.location.href = isDev ? '/src/views/login.html' : '/login';
           } else {
-            window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/landing.html' : '/';
+            window.location.href = isDev ? '/src/views/landing.html' : '/';
           }
         }
       });
 
-      // Guardar pista ligera cuando el usuario visita páginas públicas (login/landing)
+      // Guardar pista ligera para públicas y privadas
       const path = (location.pathname || '').toLowerCase();
       if (path.includes('login.html')) sessionStorage.setItem('lastPublicPath','login');
       if (path.includes('landing.html')) sessionStorage.setItem('lastPublicPath','landing');
+      if (path.includes('profile')) sessionStorage.setItem('lastPrivatePath','profile');
     })();
   </script>
 </body>
