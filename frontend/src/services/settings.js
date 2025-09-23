@@ -96,7 +96,7 @@ function setupBackButton() {
   if (!backBtn) return;
   backBtn.addEventListener("click", (ev) => {
     ev.preventDefault();
-    window.location.href = "dashboard.html";
+    window.location.href = resolveAppPath('/dashboard', '/src/views/dashboard.html');
   });
 }
 

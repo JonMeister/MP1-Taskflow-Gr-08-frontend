@@ -17,7 +17,7 @@
  * - Delete tasks
  */
 
-import {requireAuth, getLoginHref} from './utils.js';
+import {requireAuth, getLoginHref, resolveAppPath} from './utils.js';
 import {fetchTasks, createTask, editTask, fetchDeleteTask} from '../api/apiTasks.js';
 import {showSuccess, showError, showGreeting} from './notifications.js';
 
@@ -1114,7 +1114,7 @@ function setupUserMenu() {
   // Settings navigation
   if (settingsOption) {
     settingsOption.addEventListener("click", () => {
-      window.location.href = "profile.html";
+      window.location.href = resolveAppPath('/profile', '/src/views/profile.html');
     });
   }
 

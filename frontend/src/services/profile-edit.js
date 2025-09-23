@@ -43,7 +43,7 @@ class ProfileEditService {
         this.saveButton.disabled = true;
       }
       const token = getToken();
-      if (!token) { window.location.href = 'login.html'; return; }
+      if (!token) { window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/login.html' : '/login'; return; }
       await this.loadUserData();
       this.setupEventListeners();
       this.updateSaveButtonState();
@@ -119,7 +119,7 @@ class ProfileEditService {
         e.preventDefault();
         this.populateForm(this.originalData);
         showInfo('Cambios de datos cancelados');
-        setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 400);
+        setTimeout(() => { window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/profile.html' : '/profile'; }, 400);
       });
     }
     if (this.saveButton) {
@@ -160,7 +160,7 @@ class ProfileEditService {
       this.originalData = { ...this.originalData, ...payload };
       this.updateSaveButtonState();
       showSuccess('Perfil actualizado');
-      setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 500);
+      setTimeout(() => { window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/profile.html' : '/profile'; }, 500);
     } catch (error) {
       console.error('Error saving profile:', error);
       showError('Error al guardar el perfil');
@@ -239,7 +239,7 @@ async function submitPasswordChange() {
     showSuccess('Contraseña actualizada');
     clearPasswordFields();
     closePasswordDropdown();
-    setTimeout(() => { window.location.href = '/src/views/profile.html'; }, 1000);
+    setTimeout(() => { window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/profile.html' : '/profile'; }, 1000);
   } catch (e) {
     console.error(e);
     showError(e.message || 'Error al actualizar');
