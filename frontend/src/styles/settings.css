@@ -2,7 +2,7 @@
     padding: 2em;
     display: flex;
     flex-direction: column;
-    max-width: 800px;
+    max-width: 1800px;
     align-items: center;
 }
 
@@ -61,17 +61,18 @@ body {
     background-color: #ffffff;
     border: 1px solid #ccc;
     border-radius: 12px;
-    padding: 1.25rem;
-    width: 90%;
-    min-width: 450px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1800px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .profile-container {
     align-items: center;
-    max-width: 820px;
+    max-width: 1800px;
     margin: 0 auto;
-    gap: 16px;
+    gap: 20px;
+
 }
 
 .aboutTaskFlow-container {
@@ -141,7 +142,6 @@ body {
     align-items: center;
     margin-top: 10px;
     padding: 1rem !important;
-    min-width: 450px !important;
     width: 100% !important;
 }
 
@@ -163,7 +163,7 @@ body {
 .profile-avatar {
     width: 90px; 
     height: 90px; 
-    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -171,7 +171,7 @@ body {
     justify-content: center; 
     font-weight: 700; 
     font-size: 36px;
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
 }
 
 .profile-info {
@@ -381,4 +381,12 @@ body {
     }
 
     .logout-container { padding: 0.9rem !important; }
+}
+
+/* Desktop widen for large screens */
+@media (min-width: 1280px) {
+    .settings-main { max-width: 2000px; }
+    .profile-container,
+    .aboutTaskFlow-container,
+    .logout-container { max-width: 2000px; }
 }

@@ -396,11 +396,23 @@ function closeDeleteTaskModal() {
 }
 
 /**
- * @function deleteTask
- * @description delete a task
- * @param {*} task 
+ * Opens the delete task confirmation modal.
+ * 
+ * @function openDeleteTaskModal
+ * @param {Object} task - The task to be deleted
+ * @returns {void}
  */
-async function modalDeleteTask() {
+function openDeleteTaskModal(task) {
+  currentDeletingTaks = task;
+  modalDeleteTask();
+}
+
+/**
+ * @function modalDeleteTask
+ * @description Opens the delete confirmation modal
+ * @returns {void}
+ */
+function modalDeleteTask() {
   const modal = document.getElementById('task-modal-delete');
 
   if (!modal) {
@@ -456,6 +468,12 @@ function validateTaskForm() {
   if (!title) {
     titleError.textContent = 'El título es obligatorio';
     isValid = false;
+  } else if (title.length < 3) {
+    titleError.textContent = 'El título debe tener al menos 3 caracteres';
+    isValid = false;
+  } else if (title.length > 100) {
+    titleError.textContent = 'El título no puede exceder 100 caracteres';
+    isValid = false;
   }
   
   if (!dueDate) {
@@ -467,12 +485,7 @@ function validateTaskForm() {
     const now = new Date();
     
     if (selectedDate <= now) {
-      // Show only toast notification for future date requirement
-      if (currentEditingTask) {
-        showError('Selecciona una fecha futura');
-      } else {
-        showError('Selecciona una fecha futura');
-      }
+      dateError.textContent = 'La fecha debe ser futura';
       isValid = false;
     }
   }
@@ -529,7 +542,7 @@ async function handleTaskSubmit(e) {
   }
 }
 
-// Removed edit and delete functionality - only creating tasks is allowed
+// Edit and delete functionality enabled - users can manage their tasks
 
 /**
  * Sets up custom datetime picker functionality for the task form.
@@ -669,6 +682,39 @@ function setupTaskModal() {
   // Form submission
   form.addEventListener('submit', handleTaskSubmit);
   
+  // Real-time validation
+  const titleInput = document.getElementById('task-title');
+  const dateInput = document.getElementById('task-due-date');
+  
+  titleInput.addEventListener('input', () => {
+    const title = titleInput.value.trim();
+    const titleError = document.getElementById('title-error');
+    
+    if (title.length > 0 && title.length < 3) {
+      titleError.textContent = 'El título debe tener al menos 3 caracteres';
+    } else if (title.length > 100) {
+      titleError.textContent = 'El título no puede exceder 100 caracteres';
+    } else {
+      titleError.textContent = '';
+    }
+  });
+  
+  dateInput.addEventListener('change', () => {
+    const dueDate = dateInput.value;
+    const dateError = document.getElementById('date-error');
+    
+    if (dueDate) {
+      const selectedDate = new Date(dueDate);
+      const now = new Date();
+      
+      if (selectedDate <= now) {
+        dateError.textContent = 'La fecha debe ser futura';
+      } else {
+        dateError.textContent = '';
+      }
+    }
+  });
+  
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('show')) {
@@ -719,10 +765,11 @@ function setUpDeleteTaskModal() {
   submitBtn.addEventListener("click", async (e) => {
     e.preventDefault();
     
-    const btnText = submitBtn.querySelector(".btn-text");
+    const btnText = submitBtn.querySelector(".button-text");
     const spinner = submitBtn.querySelector(".spinner");
 
-    btnText.textContent = "Eliminando...";
+    // Hide text and show spinner during deletion
+    btnText.style.display = "none";
     spinner.style.display = "inline-block";
     submitBtn.disabled = true;
 
@@ -731,7 +778,8 @@ function setUpDeleteTaskModal() {
     try {
       await Promise.race([fetchDeleteTask(currentDeletingTaks._id), timeout]);
 
-      btnText.textContent = "Eliminación exitosa";
+      // Restore button state on success
+      btnText.style.display = "inline";
       spinner.style.display = "none";
       submitBtn.disabled = false;
 
@@ -742,6 +790,13 @@ function setUpDeleteTaskModal() {
       showSuccess("✅ Tarea eliminada correctamente");
     } catch (error) {
       console.error("❌ Error al eliminar la tarea");
+      
+      // Restore button state on error
+      btnText.style.display = "inline";
+      spinner.style.display = "none";
+      submitBtn.disabled = false;
+      
+      showError("❌ Error al eliminar la tarea");
     }
   });
 }
@@ -1033,8 +1088,9 @@ function setupTaskActions(tasksListElement) {
     }
 
     if (action === 'delete') {
-      // Delete functionality disabled - button remains clickable but does nothing
-      return;
+      // Open delete confirmation modal
+      if (!task) return console.warn('Tarea no encontrada', rawId);
+      openDeleteTaskModal(task);
     }
 
   });
