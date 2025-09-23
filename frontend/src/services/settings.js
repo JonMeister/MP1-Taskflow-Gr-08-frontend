@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.setItem('lastPrivatePath', 'profile');
   } catch (_) {}
 
+
   const editBtn = document.getElementById("editProfileButton");
 
   if (editBtn) {
@@ -404,7 +405,10 @@ async function deleteUserAccount() {
     const token = getToken();
     
     if (!token) {
-      throw new Error("No autenticado");
+      throw new Error("No autenticado");<<<<<<< hotfix/routes
+451
+ 
+
     }
 
     // First get the user ID from the token or profile
@@ -447,6 +451,7 @@ async function deleteUserAccount() {
     
     setTimeout(() => {
       window.location.href = getLoginHref();
+
     }, 2000);
 
   } catch (error) {
