@@ -20,8 +20,9 @@
   padding: 2rem 1.5rem;
   border-radius: 16px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.15);
-  min-width: 340px;
-  max-width: 95vw;
+  min-width: 500px;
+  max-width: 90vw;
+  width: 600px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -128,4 +129,23 @@
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+
+/* Responsive modal styles */
+@media (max-width: 768px) {
+    .modal-content {
+        min-width: 90vw;
+        width: 90vw;
+        max-width: 90vw;
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        min-width: 95vw;
+        width: 95vw;
+        max-width: 95vw;
+        padding: 1rem 0.8rem;
+    }
 }

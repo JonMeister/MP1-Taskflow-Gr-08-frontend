@@ -62,7 +62,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 12px;
     padding: 2rem;
-    width: 98%;
+    width: 100%;
     max-width: 1800px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
@@ -163,7 +163,7 @@ body {
 .profile-avatar {
     width: 90px; 
     height: 90px; 
-    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -171,7 +171,7 @@ body {
     justify-content: center; 
     font-weight: 700; 
     font-size: 36px;
-    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
 }
 
 .profile-info {

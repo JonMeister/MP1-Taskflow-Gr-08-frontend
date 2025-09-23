@@ -468,6 +468,12 @@ function validateTaskForm() {
   if (!title) {
     titleError.textContent = 'El título es obligatorio';
     isValid = false;
+  } else if (title.length < 3) {
+    titleError.textContent = 'El título debe tener al menos 3 caracteres';
+    isValid = false;
+  } else if (title.length > 100) {
+    titleError.textContent = 'El título no puede exceder 100 caracteres';
+    isValid = false;
   }
   
   if (!dueDate) {
@@ -479,12 +485,7 @@ function validateTaskForm() {
     const now = new Date();
     
     if (selectedDate <= now) {
-      // Show only toast notification for future date requirement
-      if (currentEditingTask) {
-        showError('Selecciona una fecha futura');
-      } else {
-        showError('Selecciona una fecha futura');
-      }
+      dateError.textContent = 'La fecha debe ser futura';
       isValid = false;
     }
   }
@@ -680,6 +681,39 @@ function setupTaskModal() {
   
   // Form submission
   form.addEventListener('submit', handleTaskSubmit);
+  
+  // Real-time validation
+  const titleInput = document.getElementById('task-title');
+  const dateInput = document.getElementById('task-due-date');
+  
+  titleInput.addEventListener('input', () => {
+    const title = titleInput.value.trim();
+    const titleError = document.getElementById('title-error');
+    
+    if (title.length > 0 && title.length < 3) {
+      titleError.textContent = 'El título debe tener al menos 3 caracteres';
+    } else if (title.length > 100) {
+      titleError.textContent = 'El título no puede exceder 100 caracteres';
+    } else {
+      titleError.textContent = '';
+    }
+  });
+  
+  dateInput.addEventListener('change', () => {
+    const dueDate = dateInput.value;
+    const dateError = document.getElementById('date-error');
+    
+    if (dueDate) {
+      const selectedDate = new Date(dueDate);
+      const now = new Date();
+      
+      if (selectedDate <= now) {
+        dateError.textContent = 'La fecha debe ser futura';
+      } else {
+        dateError.textContent = '';
+      }
+    }
+  });
   
   // Close on Escape key
   document.addEventListener('keydown', (e) => {
