@@ -214,7 +214,7 @@ function initRegisterForm() {
 
       // Redirect to login after 500ms
       setTimeout(() => {
-        window.location.href = "/login";
+        window.location.href = "./login.html";
       }, 500);
     } catch (error) {
       console.error("Error:", error);
