@@ -23,6 +23,8 @@
   min-width: 500px;
   max-width: 90vw;
   width: 600px;
+
+  
   position: relative;
   display: flex;
   flex-direction: column;
@@ -149,3 +151,5 @@
         padding: 1rem 0.8rem;
     }
 }
+
+
