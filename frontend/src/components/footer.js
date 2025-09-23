@@ -4,6 +4,7 @@
  * @module components/footer
  */
 import { APP_CONFIG } from '../config/appConfig.js';
+import { getToken } from '../services/utils.js';
 
 /**
  * Pie de página de la aplicación.
@@ -17,9 +18,30 @@ class AppFooter extends HTMLElement {
     const wrapper = document.createElement('footer');
     wrapper.classList.add('footer-header');
 
-    const aboutHref = (import.meta.env && import.meta.env.DEV)
-      ? '/src/views/aboutus.html'
-      : '/aboutus';
+    const isDev = (import.meta.env && import.meta.env.DEV);
+
+    const resolveHref = (prodPath, devPath) => isDev ? devPath : prodPath;
+
+    const aboutHref = resolveHref('/aboutus', '/src/views/aboutus.html');
+
+    const isLoggedIn = Boolean(getToken());
+
+    const loggedLinks = [
+      { label: 'Dashboard', href: resolveHref('/dashboard', '/src/views/dashboard.html') },
+      { label: 'Perfil', href: resolveHref('/profile', '/src/views/profile.html') },
+      { label: 'About us', href: aboutHref }
+    ];
+
+    const guestLinks = [
+      { label: 'Login', href: resolveHref('/login', '/src/views/login.html') },
+      { label: 'Crear cuenta', href: resolveHref('/register', '/src/views/register.html') },
+      { label: 'About us', href: aboutHref }
+    ];
+
+    const siteMapLinks = (isLoggedIn ? loggedLinks : guestLinks)
+      .map(l => `<li><a class="footer-link" href="${l.href}">${l.label}</a></li>`)
+      .join('');
+
 
     wrapper.innerHTML = `
       <div class="footer-content">
@@ -28,7 +50,11 @@ class AppFooter extends HTMLElement {
           <p>Versión ${APP_CONFIG.version}</p>
         </div>
         <div class="footer-section">
-          <a class="footer-link" href="${aboutHref}" aria-label="Ir a Sobre nosotros">Sobre nosotros</a>
+          <h4>Mapa del sitio</h4>
+          <ul style="list-style:none; padding-left:0; margin:0;">
+            ${siteMapLinks}
+          </ul>
+
         </div>
         <div class="footer-section">
           <p>Contacto: <a href="mailto:${APP_CONFIG.contact.email}">${APP_CONFIG.contact.email}</a></p>

@@ -35,6 +35,29 @@ export function getToken() {
 }
 
 /**
+ * Resolves an app path depending on environment (dev uses /src/views/*.html)
+ *
+ * @function resolveAppPath
+ * @param {string} prodPath - Pretty route for production (e.g., '/login')
+ * @param {string} devPath - File path for dev (e.g., '/src/views/login.html')
+ * @returns {string}
+ */
+export function resolveAppPath(prodPath, devPath) {
+  const isDev = (import.meta.env && import.meta.env.DEV);
+  return isDev ? devPath : prodPath;
+}
+
+/**
+ * Returns correct login href for current environment
+ *
+ * @function getLoginHref
+ * @returns {string}
+ */
+export function getLoginHref() {
+  return resolveAppPath('/login', '/src/views/login.html');
+}
+
+/**
  * Enforces authentication requirement for protected pages.
  * 
  * @function requireAuth
@@ -60,7 +83,7 @@ export function requireAuth() {
   const token = getToken();
 
   if (!token) {
-    window.location.href = "login.html";
+    window.location.href = getLoginHref();
   }
 }
 

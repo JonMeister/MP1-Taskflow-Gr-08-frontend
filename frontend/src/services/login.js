@@ -12,7 +12,7 @@
  * - Automatic redirection for authenticated users
  */
 
-import {validateEmail, getToken} from './utils'
+import {validateEmail, getToken} from './utils.js'
 
 
 /**
@@ -104,8 +104,8 @@ async function checkSession() {
     });
 
     if (response.ok) {
-      // Token is valid, redirect to dashboard
-      window.location.href = "/src/views/dashboard.html";
+      // Token is valid, redirect to dashboard (env-aware)
+      window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/dashboard.html' : '/dashboard';
     } else {
       // Token is invalid, remove it and stay on login
       localStorage.removeItem("authToken");
@@ -190,7 +190,7 @@ function initLoginForm() {
       setTimeout(() => {
         const displayName = (data && (data.name || (data.user && data.user.name))) || "";
         sessionStorage.setItem("userName", displayName);
-        window.location.href = "/src/views/dashboard.html";
+        window.location.href = (import.meta.env && import.meta.env.DEV) ? '/src/views/dashboard.html' : '/dashboard';
       }, 500);
 
     } catch (error) {

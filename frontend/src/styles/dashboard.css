@@ -1096,6 +1096,7 @@ button:disabled {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
+
     .modal.show .modal-content { transform: none; }
     
     .form-row {

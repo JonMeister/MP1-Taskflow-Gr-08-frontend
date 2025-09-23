@@ -13,7 +13,7 @@
 
 import { fetchToken, fetchUserProfile } from "../api/apiUser.js";
 import { showError, showSuccess } from "./notifications.js";
-import { getToken, requireAuth } from "./utils.js";
+import { getToken, requireAuth, getLoginHref, resolveAppPath } from "./utils.js";
 import { APP_CONFIG } from "../config/appConfig.js";
 
 
@@ -80,7 +80,7 @@ function setupLogout() {
     showSuccess("Sesion cerrada correctamente");
 
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = getLoginHref();
     }, 1500);
   });
 }
@@ -96,7 +96,7 @@ function setupBackButton() {
   if (!backBtn) return;
   backBtn.addEventListener("click", (ev) => {
     ev.preventDefault();
-    window.location.href = "dashboard.html";
+    window.location.href = resolveAppPath('/dashboard', '/src/views/dashboard.html');
   });
 }
 
@@ -110,7 +110,7 @@ async function verifyToken() {
   const token = getToken();
   if (!token) {
     setTimeout(() => {
-      window.location.href = "/src/views/login.html";
+      window.location.href = getLoginHref();
     }, 2000);
     return false;
   }
@@ -123,14 +123,14 @@ async function verifyToken() {
     } else {
       showError("No pudimos obtener tu perfil");
       setTimeout(() => {
-        window.location.href = "/src/views/login.html";
+        window.location.href = getLoginHref();
       }, 2000);
       return false;
     }
   } catch (error) {
     console.error("Error verificando token:", error);
     showError("Error de conexión");
-    window.location.href = `/src/views/login.html`;
+    window.location.href = getLoginHref();
     return false;
   }
 }
@@ -142,11 +142,17 @@ document.addEventListener("DOMContentLoaded", () => {
   setupBackButton();
   setupDeleteAccountModal();
 
+  // Track last private path for smarter back navigation
+  try {
+    sessionStorage.setItem('lastPrivatePath', 'profile');
+  } catch (_) {}
+
+
   const editBtn = document.getElementById("editProfileButton");
 
   if (editBtn) {
     editBtn.addEventListener("click", () => {
-      window.location.href = "/src/views/profile-edit.html";
+      window.location.href = resolveAppPath('/profile-edit', '/src/views/profile-edit.html');
     });
   }
 
@@ -399,7 +405,10 @@ async function deleteUserAccount() {
     const token = getToken();
     
     if (!token) {
-      throw new Error("No autenticado");
+      throw new Error("No autenticado");<<<<<<< hotfix/routes
+451
+ 
+
     }
 
     // First get the user ID from the token or profile
@@ -441,7 +450,8 @@ async function deleteUserAccount() {
     showSuccess("Cuenta eliminada exitosamente");
     
     setTimeout(() => {
-      window.location.href = "login.html";
+      window.location.href = getLoginHref();
+
     }, 2000);
 
   } catch (error) {

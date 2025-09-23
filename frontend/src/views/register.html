@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../styles/register.css" />
 
   <script type="module" src="../components/footer.js"></script>
+  <script type="module" src="../services/route-resolver.js"></script>
   <script type="module" src="../services/register.js"></script>
 </head>
 <body>
@@ -19,9 +20,9 @@
   <main>
     <div class="register-container">
       <!-- Logo -->
-      <div class="logo">
+      <a data-prod="/" data-dev="/src/views/landing.html" class="logo" aria-label="Ir a la página de inicio">
         <img src="../assets/logo.png" alt="TaskFlow Logo">
-      </div>
+      </a>
 
       <h1 class="logo-name">TaskFlow</h1>
       <h2 class="register-title">Crear cuenta</h2>
@@ -112,7 +113,7 @@
       <!-- Login link -->
       <div class="login-link">
         ¿Ya tienes una cuenta? 
-        <a href="../../index.html" id="loginLink">Iniciar sesión</a>
+        <a data-prod="/login" data-dev="/src/views/login.html" id="loginLink">Iniciar sesión</a>
       </div>
     </div>
   </main>
