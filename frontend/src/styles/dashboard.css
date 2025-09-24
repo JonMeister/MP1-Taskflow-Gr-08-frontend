@@ -1071,6 +1071,7 @@ button:disabled {
         padding-top: 10px;
         overflow-y: auto; /* enable scroll when content exceeds viewport */
     }
+
     /* Stack kanban columns on small screens */
     .kanban-board {
         grid-template-columns: 1fr;
@@ -1095,6 +1096,7 @@ button:disabled {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
+
     .modal.show .modal-content { transform: none; }
     
     .form-row {

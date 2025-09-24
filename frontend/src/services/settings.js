@@ -405,6 +405,7 @@ async function deleteUserAccount() {
     
     if (!token) {
       throw new Error("No autenticado");
+
     }
 
     // First get the user ID from the token or profile
@@ -447,6 +448,7 @@ async function deleteUserAccount() {
     
     setTimeout(() => {
       window.location.href = getLoginHref();
+
     }, 2000);
 
   } catch (error) {

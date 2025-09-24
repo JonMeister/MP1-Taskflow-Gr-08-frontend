@@ -42,6 +42,7 @@ class AppFooter extends HTMLElement {
       .map(l => `<li><a class="footer-link" href="${l.href}">${l.label}</a></li>`)
       .join('');
 
+
     wrapper.innerHTML = `
       <div class="footer-content">
         <div class="footer-section">
@@ -53,6 +54,7 @@ class AppFooter extends HTMLElement {
           <ul style="list-style:none; padding-left:0; margin:0;">
             ${siteMapLinks}
           </ul>
+
         </div>
         <div class="footer-section">
           <p>Contacto: <a href="mailto:${APP_CONFIG.contact.email}">${APP_CONFIG.contact.email}</a></p>

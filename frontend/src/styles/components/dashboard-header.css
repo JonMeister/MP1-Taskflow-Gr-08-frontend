@@ -62,7 +62,6 @@ header, .header-title, .header-left, .header-right, .settings-container, .profil
 }
 
 
-
 .user-menu-container { position: relative; }
 
 .user-avatar {
@@ -161,6 +160,7 @@ header, .header-title, .header-left, .header-right, .settings-container, .profil
     background-size: 33px 33px;
     box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
 }
+
 
 .full-width-line {
     width: 100%;
