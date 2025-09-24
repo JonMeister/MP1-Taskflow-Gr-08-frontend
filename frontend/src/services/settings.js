@@ -147,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
     sessionStorage.setItem('lastPrivatePath', 'profile');
   } catch (_) {}
 
-
   const editBtn = document.getElementById("editProfileButton");
 
   if (editBtn) {
@@ -406,7 +405,7 @@ async function deleteUserAccount() {
     
     if (!token) {
       throw new Error("No autenticado");
- 
+
     }
 
     // First get the user ID from the token or profile
